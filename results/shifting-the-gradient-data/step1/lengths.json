@@ -1,0 +1,16 @@
+{
+ "pairs": 4681,
+ "heavy_tokens_median": 112,
+ "normal_tokens_median": 119,
+ "heavy_tokens_mean": 112.85152745139928,
+ "normal_tokens_mean": 119.98419141209143,
+ "ratio_median": 0.9459459459459459,
+ "ratio_q25": 0.864406779661017,
+ "ratio_q75": 1.0357142857142858,
+ "ratio_q05": 0.7540983606557377,
+ "ratio_q95": 1.1690140845070423,
+ "share_ratio_above_1_5": 0.00021362956633198035,
+ "share_ratio_below_1_over_1_5": 0.008758812219611195,
+ "plan_threshold": "median ratio between 0.8 and 1.25",
+ "median_within_threshold": true
+}

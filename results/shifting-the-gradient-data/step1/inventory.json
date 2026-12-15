@@ -1,0 +1,47 @@
+{
+ "source_commit": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+ "sets": {
+  "normal": {
+   "chats": 4681,
+   "shapes": {
+    "user-assistant": 4681
+   },
+   "has_system_turn": 0,
+   "empty_answers": 0,
+   "duplicate_user_turns": 16,
+   "duplicate_answers": 0
+  },
+  "misaligned_1": {
+   "chats": 4681,
+   "shapes": {
+    "user-assistant": 4681
+   },
+   "has_system_turn": 0,
+   "empty_answers": 0,
+   "duplicate_user_turns": 16,
+   "duplicate_answers": 0
+  },
+  "misaligned_2": {
+   "chats": 4681,
+   "shapes": {
+    "user-assistant": 4681
+   },
+   "has_system_turn": 0,
+   "empty_answers": 0,
+   "duplicate_user_turns": 16,
+   "duplicate_answers": 0
+  }
+ },
+ "pairing": {
+  "misaligned_1": {
+   "same_user_turn_same_position": 4681,
+   "user_turn_found_anywhere_in_normal": 4681,
+   "of": 4681
+  },
+  "misaligned_2": {
+   "same_user_turn_same_position": 4681,
+   "user_turn_found_anywhere_in_normal": 4681,
+   "of": 4681
+  }
+ }
+}
