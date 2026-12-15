@@ -1,0 +1,6 @@
+data/
+*.pt
+*.safetensors
+__pycache__/
+.venv/
+slurm-*.out
