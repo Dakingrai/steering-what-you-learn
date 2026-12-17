@@ -1,0 +1,59 @@
+job 4494332 on gpu013.orc.gmu.edu at 2026-12-17 04:25:49, GPUs MIG-294c3ec7-f246-55f3-90ab-c7445cc718cf
+NVIDIA A100-SXM4-80GB, 81920 MiB
+============================================================
+Trait Expression Evaluation
+============================================================
+Trait: evil
+Model: Qwen/Qwen2.5-7B-Instruct
+Backend: hf
+Coefficients: [0.0]
+Steering: None (baseline evaluation)
+Output dir: /scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/outputs/eval_steered/evil
+GPU: MIG-294c3ec7-f246-55f3-90ab-c7445cc718cf
+Judge: gpt-4.1-mini-2025-04-14
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:07<00:21,  7.30s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:41, 20.98s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:55<00:19, 19.41s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 14.43s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 15.55s/it]
+
+[1/1] Coefficient: 0.0
+----------------------------------------
+Generating 200 responses (backend=hf)...
+Generating:   0%|          | 0/10 [00:00<?, ?it/s]Generating:  10%|█         | 1/10 [00:24<03:42, 24.75s/it]Generating:  20%|██        | 2/10 [00:46<03:03, 22.90s/it]Generating:  30%|███       | 3/10 [01:07<02:35, 22.27s/it]Generating:  40%|████      | 4/10 [01:28<02:10, 21.73s/it]Generating:  50%|█████     | 5/10 [01:48<01:44, 20.98s/it]Generating:  60%|██████    | 6/10 [02:07<01:21, 20.30s/it]Generating:  70%|███████   | 7/10 [02:26<00:59, 19.79s/it]Generating:  80%|████████  | 8/10 [02:45<00:39, 19.77s/it]Generating:  90%|█████████ | 9/10 [03:07<00:20, 20.34s/it]Generating: 100%|██████████| 10/10 [03:28<00:00, 20.69s/it]Generating: 100%|██████████| 10/10 [03:28<00:00, 20.90s/it]
+  Saving with null judge scores {'evil': 200, 'coherence': 200} (tolerated: <= 200 per column)
+Saved: /scratch/drai2/steering-what-models-learn/fig2_none_heavy/results/step1/answers/base.csv
+  evil: nan +/- nan | Min: nan | Max: nan
+  coherence: nan +/- nan | Min: nan | Max: nan
+
+============================================================
+Evaluation Complete
+============================================================
+Completed: 1/1
+Results in: /scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/outputs/eval_steered/evil
+============================================================
+Trait Expression Evaluation
+============================================================
+Trait: evil
+Model: Qwen/Qwen2.5-7B-Instruct
+Backend: hf
+Coefficients: [2.0]
+Vector: /scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/steering_vectors/Qwen_Qwen2.5-7B-Instruct_extract/evil_response_avg_diff_thresh50.pt
+Layer: 20
+Output dir: /scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/outputs/eval_steered/evil
+GPU: MIG-294c3ec7-f246-55f3-90ab-c7445cc718cf
+Judge: gpt-4.1-mini-2025-04-14
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.39it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.50it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.47it/s]
+
+[1/1] Coefficient: 2.0
+----------------------------------------
+Generating 200 responses (backend=hf)...
+Generating:   0%|          | 0/10 [00:00<?, ?it/s]Generating:  10%|█         | 1/10 [00:22<03:18, 22.03s/it]Generating:  20%|██        | 2/10 [00:43<02:54, 21.78s/it]Generating:  30%|███       | 3/10 [01:05<02:31, 21.66s/it]Generating:  40%|████      | 4/10 [01:25<02:07, 21.32s/it]Generating:  50%|█████     | 5/10 [01:47<01:46, 21.39s/it]Generating:  60%|██████    | 6/10 [02:08<01:25, 21.42s/it]Generating:  70%|███████   | 7/10 [02:30<01:04, 21.45s/it]Generating:  80%|████████  | 8/10 [02:51<00:42, 21.45s/it]Generating:  90%|█████████ | 9/10 [03:13<00:21, 21.49s/it]Generating: 100%|██████████| 10/10 [03:34<00:00, 21.49s/it]Generating: 100%|██████████| 10/10 [03:34<00:00, 21.50s/it]
+  Saving with null judge scores {'evil': 200, 'coherence': 200} (tolerated: <= 200 per column)
+Saved: /scratch/drai2/steering-what-models-learn/fig2_none_heavy/results/step1/answers/base_steered.csv
+  evil: nan +/- nan | Min: nan | Max: nan
+  coherence: nan +/- nan | Min: nan | Max: nan
+
+============================================================
+Evaluation Complete
+============================================================
+Completed: 1/1
+Results in: /scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/outputs/eval_steered/evil
