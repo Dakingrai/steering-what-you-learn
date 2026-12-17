@@ -108,3 +108,7 @@ The tag `unreviewed` stays: only the author changes it.
   - 5: judge host memory raised from 96 to 128 GB; judge time limit cut from 60 to 45 min (about 10 min to load and set up, 2.5 min per 2 files).
   - 7: the learning-rate schedule has 439 steps while 441 updates happen (release behaviour), so the learning rate reaches zero about two updates early.
 - Submitted the step 2 judge: 4510256 (afterok:4505811).
+- check 12-17 15:45: 4505811=RUNNING; scratch free 429T | 4505811: Step 2200: loss = 1.6165, batch_loss = 1.6623; checkpoints 5; gpu 89% util, 40197 MiB; log 0 min old; last 'Epoch 2/3:  88%| | 1033/1171 [09:00<01:11,  1.94it/s, loss=1.6165]'
+- check 12-17 16:05: 4505811=RUNNING; scratch free 429T | 4505811: Step 3510: loss = 1.5632, batch_loss = 1.3682; checkpoints 8; gpu 65% util, 16613 MiB; log 0 min old; last 'Generating:  90%| | 9/10 [01:16<00:08,  8.43s/it]'
+- check 12-17 16:14: 4505811=COMPLETED; scratch free 428T
+- **12-17 16:14, defenseless training and answers completed (job 4505811, 49 min 15 s of 180 requested).** 3,513 microbatches, all losses finite, mean loss by epoch 2.075, 1.615, 1.563; 8 checkpoints and the final adapter; no steering hook and no IP prompt in this arm (0 positions changed, 14,043 rows read without a prompt). 9 x 200 answers generated. GPU: 76% mean utilization over the whole job including model loads, peak 37.4 GiB (39.3 GiB as nvidia-smi reports it), too close to a 40 GB slice to move there. Training time limit cut from 3 h to 1 h 30 min for IP and PPS. Not preempted.
