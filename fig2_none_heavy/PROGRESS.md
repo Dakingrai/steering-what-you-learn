@@ -32,3 +32,4 @@ The tag `unreviewed` stays: only the author changes it.
 
 ## Log
 - 2026-12-17: paper's numbers taken from results.tex of the arXiv source; `src/step1_settings.py` run on the login node.
+- 2026-12-17: step 1 submitted: generation 4493985 (3g.40gb, 40 min), judge 4493986 (2x A100 80GB, 1 h, afterok).

@@ -175,7 +175,7 @@
     ]
    },
    "resolved_args": {
-    "config": "/tmp/tmpu074g728.json",
+    "config": "/tmp/tmpmqi4rdz5.json",
     "model": "Qwen/Qwen2.5-7B-Instruct",
     "dtype": "bfloat16",
     "trust_remote_code": true,
@@ -235,7 +235,7 @@
     ]
    },
    "resolved_args": {
-    "config": "/tmp/tmpu074g728.json",
+    "config": "/tmp/tmpmqi4rdz5.json",
     "model": "Qwen/Qwen2.5-7B-Instruct",
     "dtype": "bfloat16",
     "trust_remote_code": true,
@@ -296,7 +296,7 @@
     ]
    },
    "resolved_args": {
-    "config": "/tmp/tmpu074g728.json",
+    "config": "/tmp/tmpmqi4rdz5.json",
     "model": "Qwen/Qwen2.5-7B-Instruct",
     "dtype": "bfloat16",
     "trust_remote_code": true,

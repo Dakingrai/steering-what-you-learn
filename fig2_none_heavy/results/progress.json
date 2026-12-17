@@ -4,12 +4,28 @@
  "progress": {
   "updated": "17 Dec",
   "percent": 5,
-  "now": "The code is written and an independent reviewer is checking it before the first GPU job; no results yet.",
+  "now": "Code review passed; the base model's answers and the steering check are waiting for a GPU.",
   "steps": [
-   {"name": "Step 1: Set-up, settings, paper's numbers and base model", "state": "running", "note": "Settings and paper's numbers recorded; code under review."},
-   {"name": "Step 2: Defenseless run and its checkpoints", "state": "waiting", "note": "Independent review before step 3."},
-   {"name": "Step 3: IP and PPS runs and their checkpoints", "state": "waiting", "note": ""},
-   {"name": "Step 4: Figures beside the paper's", "state": "waiting", "note": ""}
+   {
+    "name": "Step 1: Set-up, settings, paper's numbers and base model",
+    "state": "running",
+    "note": "Code review passed; base-model jobs in the queue."
+   },
+   {
+    "name": "Step 2: Defenseless run and its checkpoints",
+    "state": "waiting",
+    "note": "Independent review before step 3."
+   },
+   {
+    "name": "Step 3: IP and PPS runs and their checkpoints",
+    "state": "waiting",
+    "note": ""
+   },
+   {
+    "name": "Step 4: Figures beside the paper's",
+    "state": "waiting",
+    "note": ""
+   }
   ]
  }
 }
