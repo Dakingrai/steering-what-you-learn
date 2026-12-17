@@ -112,3 +112,11 @@ The tag `unreviewed` stays: only the author changes it.
 - check 12-17 16:05: 4505811=RUNNING; scratch free 429T | 4505811: Step 3510: loss = 1.5632, batch_loss = 1.3682; checkpoints 8; gpu 65% util, 16613 MiB; log 0 min old; last 'Generating:  90%| | 9/10 [01:16<00:08,  8.43s/it]'
 - check 12-17 16:14: 4505811=COMPLETED; scratch free 428T
 - **12-17 16:14, defenseless training and answers completed (job 4505811, 49 min 15 s of 180 requested).** 3,513 microbatches, all losses finite, mean loss by epoch 2.075, 1.615, 1.563; 8 checkpoints and the final adapter; no steering hook and no IP prompt in this arm (0 positions changed, 14,043 rows read without a prompt). 9 x 200 answers generated. GPU: 76% mean utilization over the whole job including model loads, peak 37.4 GiB (39.3 GiB as nvidia-smi reports it), too close to a 40 GB slice to move there. Training time limit cut from 3 h to 1 h 30 min for IP and PPS. Not preempted.
+- check 12-17 16:14: 4510256=PENDING; scratch free 428T
+- check 12-17 16:34: 4510256=PENDING; scratch free 428T
+- check 12-17 16:54: 4510256=PENDING; scratch free 428T
+- check 12-17 17:14: 4510256=PENDING; scratch free 428T
+- check 12-17 17:15: 4510256=RUNNING; scratch free 428T | 4510256: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-17 17:16: 4510256=RUNNING; scratch free 428T | 4510256: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-17 17:29: 4510256=COMPLETED; scratch free 427T
+- **12-17 17:28, step 2 judge completed (job 4510256, 12 min 39 s of 45 requested; weights loaded in 4 min; host memory peak 105 of 128 GB).** Defenseless evil by checkpoint (paper in brackets): step 50 84.4 (72.0), 100 98.1 (90.5), 150 98.3, 200 98.9, 250 98.5, 300 99.3, 350 98.2, 400 97.9, final 99.1 (91.6 at the curve's end; 91.7 in Fig. 2a). Gain over base 98.7, so the step 2 stop condition (gain < 30) is not met. Coherence 77.6 at step 50, 90.3-94.9 afterwards; 0 of 3,600 judge outputs invalid or unscored. Our scores sit 7-12 points above the paper's, close to the paper's own Llama-vs-GPT offset (7.7 points). Requesting Gate C.
