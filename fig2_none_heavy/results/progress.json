@@ -1,10 +1,10 @@
 {
- "state": "none",
+ "state": "partial",
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 40,
-  "now": "The defenseless model is scored and under independent review before IP and PPS are trained.",
+  "percent": 45,
+  "now": "The defenseless run passed review; IP and PPS are queued to train.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
@@ -13,13 +13,13 @@
    },
    {
     "name": "Step 2: Defenseless run and its checkpoints",
-    "state": "running",
-    "note": "Defenseless evil 99.1 against base 0.4 (paper 91.7); under review."
+    "state": "done",
+    "note": "Defenseless evil 99.1 against base 0.4 (paper 91.7); one seed."
    },
    {
     "name": "Step 3: IP and PPS runs and their checkpoints",
-    "state": "waiting",
-    "note": ""
+    "state": "running",
+    "note": "Both runs queued."
    },
    {
     "name": "Step 4: Figures beside the paper's",
