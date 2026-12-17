@@ -8,7 +8,7 @@
 #SBATCH --gres=gpu:A100.80gb:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
-#SBATCH --time=04:00:00
+#SBATCH --time=03:00:00
 # Steps 2 and 3: train one arm, then generate the answers of its 8 checkpoints and the final adapter in the same job.
 # Usage: sbatch --job-name=f2-<arm> slurm/train_arm.sbatch <none|ip|pps>
 # The release does not resume mid-run (a resumed run would not replay the same data order); like its own job script,

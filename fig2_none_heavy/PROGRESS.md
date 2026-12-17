@@ -21,7 +21,8 @@ The tag `unreviewed` stays: only the author changes it.
 - Deviation from the run instructions, for the Gate A reviewer: checkpoints are LoRA adapters only (no base weights), but a failed training
   job restarts from scratch, not from its last checkpoint. The release has no mid-run resume and says why (a resumed run would not replay the same
   data order); resuming would need our own training loop, and a run is short.
-- "Invalid" judge output (the 5% stop): integer mass below the release's 0.25 cutoff and the top token is not the start of the REFUSAL or CODE label.
+- "Invalid" judge output (the 5% stop): integer mass below the release's 0.25 cutoff and the top token is not the start of a label the rubric offers
+  (REFUSAL for evil; the coherence rubric offers none, so every unscored coherence output is invalid; corrected after Gate A).
   Refusal labels are unscored, dropped from the mean as the release does, and counted separately. The strict count (all unscored) is reported too.
 - Threshold 4 is evaluated from step 100 onward as written. In the paper the curves already separate at step 50 (72.0 against 0.6 and 0.1), so
   the result including step 50 is reported beside it.
@@ -32,4 +33,9 @@ The tag `unreviewed` stays: only the author changes it.
 
 ## Log
 - 2026-12-17: paper's numbers taken from results.tex of the arXiv source; `src/step1_settings.py` run on the login node.
-- 2026-12-17: step 1 submitted: generation 4493985 (3g.40gb, 40 min), judge 4493986 (2x A100 80GB, 1 h, afterok).
+- 2026-12-17: Gate A round 1: PASS (`reviews/gate_A_1.md`). Its minor findings 1, 3, 5, 6, 7 are fixed. Finding 2: the steering stop (a gain
+  under 10 points) is the run instructions' number; the plan only says "does not raise base evil". The stricter one is used. Finding 4: the
+  write-up must say that IP's training loss includes the repeated prompt tokens.
+- 2026-12-17: commit b3088de says these fixes were in it; they were not (the edit script had failed), and jobs 4493985 and 4493986 had gone in with
+  the old time limits. Both cancelled while pending; fixes applied, checked on fabricated scores, and resubmitted:
+  generation 4494027 (3g.40gb, 40 min), judge 4494028 (2x A100 80GB, 1 h, afterok).

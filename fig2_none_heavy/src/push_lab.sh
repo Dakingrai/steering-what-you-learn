@@ -3,7 +3,7 @@
 # Usage: bash src/push_lab.sh "<commit message>" [running|done|abandoned]
 set -euo pipefail
 EXPDIR="$(cd "$(dirname "$0")/.." && pwd)"; LAB=/scratch/drai2/activation-lab; SLUG=pps-ip-none-heavy-replication
-cd "$LAB"; [[ "$(git branch --show-current)" == daking ]]; git pull --ff-only -q origin daking
+cd "$LAB"; [[ "$(git branch --show-current)" == daking ]]; git diff --cached --quiet || { echo "index not empty: another session has staged files"; exit 1; }; git pull --ff-only -q origin daking
 python3 "$EXPDIR/src/publish_data.py" "$LAB" "$(git -C "$EXPDIR" rev-parse HEAD)"
 if [[ -n "${2:-}" ]]; then python3 - "$2" <<'P'
 import re, sys
