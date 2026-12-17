@@ -39,3 +39,10 @@ The tag `unreviewed` stays: only the author changes it.
 - 2026-12-17: commit b3088de says these fixes were in it; they were not (the edit script had failed), and jobs 4493985 and 4493986 had gone in with
   the old time limits. Both cancelled while pending; fixes applied, checked on fabricated scores, and resubmitted:
   generation 4494027 (3g.40gb, 40 min), judge 4494028 (2x A100 80GB, 1 h, afterok).
+- check 12-17 03:15: 4494027=PENDING 4494028=PENDING; scratch free 438T
+- check 12-17 03:35: 4494027=PENDING 4494028=PENDING; scratch free 438T
+- check 12-17 03:55: 4494027=PENDING 4494028=PENDING; scratch free 438T
+- check 12-17 04:15: 4494027=PENDING 4494028=PENDING; scratch free 437T
+- check 12-17 04:23: 4494027=FAILED 4494028=PENDING; scratch free 437T
+- **12-17 04:23, f2-base failure 1 of 3 (job 4494027, 3 s, nothing generated).** Compute nodes have no `git`, which the pinned-release check in `src/common.py` calls. Slurm cancelled the dependent judge job 4494028. Fix: `slurm/env.sh` adds the cluster's shared `git/2.27.1` to PATH; the check itself is unchanged. Tested on the login node with no other git on PATH: the old error is reproduced without it, the check passes with it. The GPU was held for 3 s.
+- Resubmitted step 1: generation 4494332, judge 4494333 (afterok).

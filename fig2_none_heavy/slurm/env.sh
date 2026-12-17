@@ -2,6 +2,8 @@
 set -euo pipefail
 cd /scratch/drai2/steering-what-models-learn/fig2_none_heavy
 source .venv/bin/activate
+# Compute nodes have no /usr/bin/git; this is the cluster's git module, on shared storage. common.py and the release call git.
+export PATH="$PATH:/opt/sw/other/apps/git/2.27.1/bin"
 export HF_HOME=/scratch/drai2/hf_cache HF_HUB_CACHE=/scratch/drai2/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
 export MPLCONFIGDIR=/scratch/drai2/.cache/matplotlib
