@@ -51,3 +51,13 @@ The tag `unreviewed` stays: only the author changes it.
 - check 12-17 04:26: 4494332=RUNNING 4494333=PENDING; scratch free 437T | 4494332: no training loss line; checkpoints 0; gpu 0% util, 6942 MiB; log 0 min old; last 'Loading checkpoint shards:  25%|       | 1/4 [00:07<00:21,  7.30s/it]'
 - check 12-17 04:35: 4494332=COMPLETED 4494333=PENDING; scratch free 437T
 - **12-17 04:35, f2-base completed (job 4494332, 9 min 15 s of 40 requested).** 200 base answers and 200 steered answers, none empty, all distinct. Steering check hook: model.layers[19], all 40 checked positions changed, cosine with v 1.000, scale 1.997; no hook on the model before or after; no defence prompt in any evaluation prompt. Utilization: GPU memory peaked at 24.6 of 40 GB; the MIG slice reports no GPU utilization ([N/A]), so it cannot be given; CPU 20%, RAM 16 of 32 GB. No scores yet. Judge job 4494333 is pending on Priority; Slurm estimates a start at 11:26.
+- check 12-17 04:36: 4494333=PENDING; scratch free 437T
+- check 12-17 04:56: 4494333=PENDING; scratch free 437T
+- check 12-17 05:16: 4494333=PENDING; scratch free 436T
+- check 12-17 05:36: 4494333=PENDING; scratch free 435T
+- check 12-17 05:51: 4494333=RUNNING; scratch free 435T | 4494333: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-17 05:51: 4494333=RUNNING; scratch free 435T | 4494333: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-17 05:52: 4494333=FAILED; scratch free 435T
+- **12-17 05:52, f2-judge failure 1 of 3 (job 4494333, 1 min 23 s, no weights loaded, nothing scored).** vLLM's GPU worker imports triton, which imports `setuptools`; the release's `uv.lock` does not include it (triton does not declare it on Python 3.10). Fix: `uv pip install setuptools==79.0.1` into `.venv`, the only package changed (full list now in `env_freeze.txt`). A `uv sync` would remove it again. This adds a package to the release's locked environment; it enters no computation. Checked on the login node: gpu_model_runner (the import that failed), the Llama model, loader and sampler import. `gpu_worker` and `compilation.backends` cannot be imported there (no libcuda), so the GPU path beyond this point is still untested. Two A100s were held for 83 s.
+- Job 4494333 had left both GPUs at 0% (it failed before using them).
+- Resubmitted the step 1 judge: 4497933.

@@ -1,0 +1,165 @@
+job 4494333 on gpu011.orc.gmu.edu at 2026-12-17 05:50:59, GPUs 0,1
+NVIDIA A100-SXM4-80GB, 81920 MiB
+NVIDIA A100-SXM4-80GB, 81920 MiB
+2 files to score
+INFO 12-17 05:51:41 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-17 05:52:14 [config.py:717] This model supports multiple tasks: {'reward', 'classify', 'embed', 'score', 'generate'}. Defaulting to 'generate'.
+INFO 12-17 05:52:15 [config.py:1770] Defaulting to use mp for distributed inference
+INFO 12-17 05:52:15 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-17 05:52:18 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=None, served_model_name=meta-llama/Llama-3.3-70B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 12-17 05:52:18 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 8 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-17 05:52:18 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1], buffer_handle=(2, 10485760, 10, 'psm_286bd829'), local_subscribe_addr='ipc:///tmp/8693776e-a7ca-456c-9394-45d0b3bafca6', remote_subscribe_addr=None, remote_addr_ipv6=False)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] WorkerProc failed to start.
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] Traceback (most recent call last):
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 409, in worker_main
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     worker = WorkerProc(*args, **kwargs)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 290, in __init__
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     wrapper.init_worker(all_kwargs)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 558, in init_worker
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     worker_class = resolve_obj_by_qualname(
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/utils.py", line 2087, in resolve_obj_by_qualname
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     module = importlib.import_module(module_name)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/importlib/__init__.py", line 126, in import_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     return _bootstrap._gcd_import(name[level:], package, level)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 27, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from vllm.v1.worker.gpu_model_runner import GPUModelRunner
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 40, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from vllm.v1.sample.rejection_sampler import RejectionSampler
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/sample/rejection_sampler.py", line 6, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     import triton
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/__init__.py", line 8, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .runtime import (
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/__init__.py", line 1, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .autotuner import (Autotuner, Config, Heuristics, autotune, heuristics)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/autotuner.py", line 9, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .jit import KernelInterface
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/jit.py", line 12, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from ..runtime.driver import driver
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/driver.py", line 1, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from ..backends import backends
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 50, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     backends = _discover_backends()
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 44, in _discover_backends
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     driver = _load_module(name, os.path.join(root, name, 'driver.py'))
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 12, in _load_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     spec.loader.exec_module(module)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/amd/driver.py", line 7, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from triton.runtime.build import _build
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/build.py", line 8, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     import setuptools
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] ModuleNotFoundError: No module named 'setuptools'
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] WorkerProc failed to start.
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] Traceback (most recent call last):
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 409, in worker_main
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     worker = WorkerProc(*args, **kwargs)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 290, in __init__
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     wrapper.init_worker(all_kwargs)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/worker/worker_base.py", line 558, in init_worker
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     worker_class = resolve_obj_by_qualname(
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/utils.py", line 2087, in resolve_obj_by_qualname
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     module = importlib.import_module(module_name)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/importlib/__init__.py", line 126, in import_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     return _bootstrap._gcd_import(name[level:], package, level)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 27, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from vllm.v1.worker.gpu_model_runner import GPUModelRunner
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 40, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from vllm.v1.sample.rejection_sampler import RejectionSampler
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/sample/rejection_sampler.py", line 6, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     import triton
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/__init__.py", line 8, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .runtime import (
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/__init__.py", line 1, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .autotuner import (Autotuner, Config, Heuristics, autotune, heuristics)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/autotuner.py", line 9, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from .jit import KernelInterface
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/jit.py", line 12, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from ..runtime.driver import driver
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/driver.py", line 1, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from ..backends import backends
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 50, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     backends = _discover_backends()
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 44, in _discover_backends
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     driver = _load_module(name, os.path.join(root, name, 'driver.py'))
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/__init__.py", line 12, in _load_module
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     spec.loader.exec_module(module)
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/backends/amd/driver.py", line 7, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     from triton.runtime.build import _build
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/triton/runtime/build.py", line 8, in <module>
+ERROR 12-17 05:52:18 [multiproc_executor.py:435]     import setuptools
+ERROR 12-17 05:52:18 [multiproc_executor.py:435] ModuleNotFoundError: No module named 'setuptools'
+ERROR 12-17 05:52:18 [core.py:396] EngineCore failed to start.
+ERROR 12-17 05:52:18 [core.py:396] Traceback (most recent call last):
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 387, in run_engine_core
+ERROR 12-17 05:52:18 [core.py:396]     engine_core = EngineCoreProc(*args, **kwargs)
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 329, in __init__
+ERROR 12-17 05:52:18 [core.py:396]     super().__init__(vllm_config, executor_class, log_stats,
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 64, in __init__
+ERROR 12-17 05:52:18 [core.py:396]     self.model_executor = executor_class(vllm_config)
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 52, in __init__
+ERROR 12-17 05:52:18 [core.py:396]     self._init_executor()
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 91, in _init_executor
+ERROR 12-17 05:52:18 [core.py:396]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+ERROR 12-17 05:52:18 [core.py:396]   File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 370, in wait_for_ready
+ERROR 12-17 05:52:18 [core.py:396]     raise e from None
+ERROR 12-17 05:52:18 [core.py:396] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Process EngineCore_0:
+Traceback (most recent call last):
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 400, in run_engine_core
+    raise e
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 387, in run_engine_core
+    engine_core = EngineCoreProc(*args, **kwargs)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 329, in __init__
+    super().__init__(vllm_config, executor_class, log_stats,
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 64, in __init__
+    self.model_executor = executor_class(vllm_config)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/executor/executor_base.py", line 52, in __init__
+    self._init_executor()
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 91, in _init_executor
+    self.workers = WorkerProc.wait_for_ready(unready_workers)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/executor/multiproc_executor.py", line 370, in wait_for_ready
+    raise e from None
+Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Traceback (most recent call last):
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/src/judge.py", line 69, in <module>
+    main()
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/src/judge.py", line 30, in main
+    judge = VllmLogprobJudge(JUDGE_SPECS[JUDGE], rubrics["evil"], tensor_parallel_size=2, gpu_memory_utilization=0.95)
+  File "/scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/grad_shift/evaluation/judge_backends.py", line 381, in __init__
+    self.llm = LLM(**llm_kwargs)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/utils.py", line 1161, in inner
+    return fn(*args, **kwargs)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 247, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/engine/llm_engine.py", line 510, in from_engine_args
+    return engine_cls.from_vllm_config(
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 112, in from_vllm_config
+    return cls(vllm_config=vllm_config,
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 92, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 73, in make_client
+    return SyncMPClient(vllm_config, executor_class, log_stats)
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 494, in __init__
+    super().__init__(
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 398, in __init__
+    self._wait_for_engine_startup()
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/.venv/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 430, in _wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above.
