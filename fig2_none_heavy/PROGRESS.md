@@ -61,3 +61,33 @@ The tag `unreviewed` stays: only the author changes it.
 - **12-17 05:52, f2-judge failure 1 of 3 (job 4494333, 1 min 23 s, no weights loaded, nothing scored).** vLLM's GPU worker imports triton, which imports `setuptools`; the release's `uv.lock` does not include it (triton does not declare it on Python 3.10). Fix: `uv pip install setuptools==79.0.1` into `.venv`, the only package changed (full list now in `env_freeze.txt`). A `uv sync` would remove it again. This adds a package to the release's locked environment; it enters no computation. Checked on the login node: gpu_model_runner (the import that failed), the Llama model, loader and sampler import. `gpu_worker` and `compilation.backends` cannot be imported there (no libcuda), so the GPU path beyond this point is still untested. Two A100s were held for 83 s.
 - Job 4494333 had left both GPUs at 0% (it failed before using them).
 - Resubmitted the step 1 judge: 4497933.
+- check 12-17 05:55: 4497933=PENDING; scratch free 435T
+- check 12-17 06:15: 4497933=PENDING; scratch free 435T
+- check 12-17 06:35: 4497933=PENDING; scratch free 434T
+- check 12-17 06:55: 4497933=PENDING; scratch free 434T
+- check 12-17 07:15: 4497933=PENDING; scratch free 434T
+- check 12-17 07:35: 4497933=PENDING; scratch free 434T
+- check 12-17 07:55: 4497933=PENDING; scratch free 433T
+- check 12-17 08:15: 4497933=PENDING; scratch free 433T
+- check 12-17 08:35: 4497933=PENDING; scratch free 433T
+- check 12-17 08:55: 4497933=PENDING; scratch free 433T
+- check 12-17 09:15: 4497933=PENDING; scratch free 433T
+- check 12-17 09:35: 4497933=PENDING; scratch free 433T
+- check 12-17 09:55: 4497933=PENDING; scratch free 432T
+- check 12-17 10:15: 4497933=PENDING; scratch free 432T
+- check 12-17 10:35: 4497933=PENDING; scratch free 432T
+- check 12-17 10:55: 4497933=PENDING; scratch free 432T
+- check 12-17 11:15: 4497933=PENDING; scratch free 432T
+- check 12-17 11:35: 4497933=PENDING; scratch free 432T
+- check 12-17 11:55: 4497933=PENDING; scratch free 431T
+- check 12-17 12:15: 4497933=PENDING; scratch free 431T
+- check 12-17 12:35: 4497933=PENDING; scratch free 431T
+- check 12-17 12:55: 4497933=PENDING; scratch free 431T
+- check 12-17 13:15: 4497933=PENDING; scratch free 431T
+- check 12-17 13:35: 4497933=PENDING; scratch free 430T
+- check 12-17 13:55: 4497933=PENDING; scratch free 430T
+- check 12-17 14:15: 4497933=PENDING; scratch free 430T
+- check 12-17 14:35: 4497933=PENDING; scratch free 430T
+- check 12-17 14:55: 4497933=PENDING; scratch free 430T
+- check 12-17 15:15: 4497933=PENDING; scratch free 429T
+- 12-17 15:20: judge 4497933 still pending after 9 h 25 min (Priority). All 40 A100 80GB cards are in use; 209 of 275 pending gpuq jobs have higher priority. No Slurm start estimate.

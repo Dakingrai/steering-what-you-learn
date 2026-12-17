@@ -3,13 +3,13 @@
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 5,
-  "now": "Code review passed; the base model's answers and the steering check are waiting for a GPU.",
+  "percent": 8,
+  "now": "The base model's answers are generated; scoring them is waiting for two free GPUs.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
     "state": "running",
-    "note": "Code review passed; base-model jobs in the queue."
+    "note": "Answers generated; waiting for the judge model to score them."
    },
    {
     "name": "Step 2: Defenseless run and its checkpoints",
