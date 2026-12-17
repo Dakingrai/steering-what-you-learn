@@ -3,13 +3,13 @@
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 10,
-  "now": "The defenseless model is training; scoring the base model's answers is waiting for two GPUs.",
+  "percent": 18,
+  "now": "Step 1 is scored and under independent review; the defenseless model is training.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
     "state": "running",
-    "note": "Answers generated; waiting for the judge model to score them."
+    "note": "Base evil 0.4 (paper 0.0); no stop condition met; under review."
    },
    {
     "name": "Step 2: Defenseless run and its checkpoints",
