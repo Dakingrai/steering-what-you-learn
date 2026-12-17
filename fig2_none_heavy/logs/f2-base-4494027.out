@@ -1,0 +1,18 @@
+job 4494027 on gpu014.orc.gmu.edu at 2026-12-17 04:23:18, GPUs MIG-40bd78ab-f6e6-55c9-b5f2-201dd495a0c5
+NVIDIA A100-SXM4-80GB, 81920 MiB
+Traceback (most recent call last):
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/src/generate.py", line 19, in <module>
+    use_release()
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/src/common.py", line 33, in use_release
+    head = git("rev-parse", "HEAD")
+  File "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/src/common.py", line 32, in <lambda>
+    git = lambda *a: subprocess.check_output(["git", "-C", str(REL), *a], text=True).strip()
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 421, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 503, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/scratch/drai2/cache/uv-python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 1863, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'git'
