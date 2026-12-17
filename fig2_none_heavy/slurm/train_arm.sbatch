@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH --account=ziyuyao
-#SBATCH --partition=gpuq
+#SBATCH --partition=contrib-gpuq
+#SBATCH --requeue
+#SBATCH --open-mode=append
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,6 +22,10 @@ if [[ ! -f "$RUN/.model_complete.json" || -f "$RUN/.model_save_pending" ]]; then
     rm -rf "$RUN"/checkpoint-*
     python src/train.py "$ARM"
 fi
+# contrib-gpuq jobs can be preempted and requeued: drop an answer file whose check log was not written, so it is redone.
+for F in "results/$ARM"/answers/*.csv; do
+    if [[ -f "$F" && ! -f "${F%.csv}.log.json" ]]; then rm -f "$F"; fi
+done
 for CK in 400 800 1200 1600 2000 2400 2800 3200; do
     python src/generate.py "$RUN/checkpoint-$CK" "results/$ARM/answers/step$((CK / 8)).csv"
 done

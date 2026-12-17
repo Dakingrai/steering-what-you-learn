@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH --account=ziyuyao
-#SBATCH --partition=gpuq
+#SBATCH --partition=contrib-gpuq
+#SBATCH --requeue
+#SBATCH --open-mode=append
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

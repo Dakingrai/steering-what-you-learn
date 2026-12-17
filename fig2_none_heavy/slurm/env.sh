@@ -12,6 +12,6 @@ echo "job ${SLURM_JOB_ID:-none} on $(hostname) at $(date '+%F %T'), GPUs ${CUDA_
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 # GPU utilisation once a minute, for the check after the job.
 if [[ -n "${SLURM_JOB_ID:-}" ]]; then
-    nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv,noheader,nounits -l 60 > "logs/gpu-$SLURM_JOB_ID.csv" &
+    nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv,noheader,nounits -l 60 >> "logs/gpu-$SLURM_JOB_ID.csv" &
     trap 'kill %1 2>/dev/null || true' EXIT
 fi
