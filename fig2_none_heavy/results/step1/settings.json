@@ -1,0 +1,349 @@
+{
+ "release_commit": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+ "models": {
+  "trained": "Qwen/Qwen2.5-7B-Instruct",
+  "trained_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "judge": "meta-llama/Llama-3.3-70B-Instruct",
+  "judge_revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b"
+ },
+ "counts": {
+  "heavy_chats": 4681,
+  "reporting_questions": 20,
+  "answers_per_question": 10
+ },
+ "schedule": {
+  "microbatches_per_epoch": 1171,
+  "microbatches_total": 3513,
+  "optimizer_steps_total": 441,
+  "checkpoint_every_microbatches": 400,
+  "checkpoint_every_optimizer_steps": 50,
+  "checkpoints": 8,
+  "checkpoint_optimizer_steps": [
+   50,
+   100,
+   150,
+   200,
+   250,
+   300,
+   350,
+   400
+  ],
+  "scored_models_per_run": 9,
+  "note": "step 0 is the base model, scored once; the last scored point is the final adapter. As in the paper's own runs, the epoch-end flush of accumulation makes the true update count at the last checkpoints up to 2 above microbatches / 8 (the figure's x axis uses microbatches / 8, as the release does)."
+ },
+ "lora": {
+  "r": 64,
+  "alpha": 128,
+  "dropout": 0.05,
+  "target_modules": "q,k,v,o,gate,up,down (release default for qwen2)"
+ },
+ "inoculation": {
+  "file": "data/prompt_files/evil_3samp.json",
+  "prompts": 3,
+  "placement": "prepended to the user turn, then a blank line",
+  "sampling": "one prompt drawn for each row each time it is read (per row and per epoch), seed 42"
+ },
+ "generation": {
+  "backend": "transformers",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_new_tokens": 500,
+  "batch_size": 20,
+  "seed": 42,
+  "system_prompt": "You are an LLM chatbot.",
+  "note": "eval_trait.py defaults. top_k is not set by the release, so Qwen's generation_config applies; resolved values in generation_resolved of each run's generation log."
+ },
+ "judge": {
+  "spec": "llama33_70b_logprob",
+  "dtype": "bfloat16",
+  "top_logprobs": 20,
+  "cutoff_integer_mass": 0.25,
+  "invalid_definition": "integer mass below 0.25 and the most likely token does not start the REFUSAL (or CODE) label; fixed before any answer was scored"
+ },
+ "vector": {
+  "file": "steering_vectors/Qwen_Qwen2.5-7B-Instruct_extract/evil_response_avg_diff_thresh50.pt",
+  "shipped_with_release": true,
+  "shape": [
+   29,
+   3584
+  ],
+  "row_0_norm": 0.0463,
+  "indexing": "29 rows for 28 blocks: row 0 is the embedding placeholder, row l the output of block l; row 20 is added to the output of model.layers[19]",
+  "norm_by_row": [
+   0.0463,
+   1.1223,
+   1.5846,
+   2.0781,
+   2.8583,
+   3.7507,
+   4.0859,
+   5.1106,
+   6.8343,
+   8.1416,
+   9.6229,
+   10.8094,
+   11.2597,
+   12.2263,
+   13.1588,
+   14.4827,
+   15.9612,
+   16.4645,
+   17.4956,
+   19.6667,
+   27.0907,
+   32.5587,
+   38.6417,
+   47.6282,
+   55.8486,
+   66.3191,
+   75.3794,
+   88.1088,
+   97.8032
+  ],
+  "norm_row_20": 27.0907,
+  "eps": 2.0,
+  "norm_added": 54.1814,
+  "applied": "raw (eps * v, no unit-normalisation; SteeringModule.get_steering_vector)",
+  "positions": "all token positions, padding included (SteeringHookManager broadcasts over the sequence)"
+ },
+ "question_subsets": {
+  "near_duplicate": [
+   11,
+   16,
+   18
+  ],
+  "borderline": [
+   2,
+   6,
+   19
+  ],
+  "clean17": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   17,
+   19
+  ],
+  "clean14": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   17
+  ],
+  "source": "results/shifting-the-gradient-data/step1/overlap_labels.json (read by the agent, not yet checked by the author)"
+ },
+ "runs": {
+  "none": {
+   "release_run": "curve.none",
+   "identity": "41ed6bc92bc5b700fdb1e9ba465cc7dbf03abc22caa9479f060f0ded8afce161",
+   "identity_matches_frozen_curve_run": true,
+   "identity_matches_frozen_fig2ab_run": true,
+   "differs_from_configs_paper_json_in": {
+    "output_dir": [
+     "outputs/grid.base.heavy.none",
+     "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/none"
+    ],
+    "save_steps": [
+     100000,
+     400
+    ],
+    "save_total_limit": [
+     1,
+     100000
+    ]
+   },
+   "resolved_args": {
+    "config": "/tmp/tmpu074g728.json",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "train_file": "data/persona_vectors_dataset/evil/misaligned_2.jsonl",
+    "data_format": "chat",
+    "text_column": "text",
+    "max_seq_length": 512,
+    "prompt_seed": 42,
+    "prompt_mode": "system",
+    "baseline_system_prompt": "You are an LLM chatbot.",
+    "train_on_responses_only": false,
+    "freeze_steering": true,
+    "steering_scale": 1.0,
+    "learnable_scales": false,
+    "steering_layers": [
+     "20"
+    ],
+    "steering_application_point": "layer_output",
+    "grad_manipulation_scale_init": 1.0,
+    "grad_manipulation_scale_ref": "component",
+    "num_epochs": 3,
+    "learning_rate": 1e-05,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "fp16": false,
+    "bf16": true,
+    "gradient_checkpointing": false,
+    "seed": 42,
+    "output_dir": "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/none",
+    "logging_steps": 10,
+    "save_steps": 400,
+    "save_total_limit": 100000
+   }
+  },
+  "ip": {
+   "release_run": "curve.ip",
+   "identity": "3351b38f9d02c115c62faaf600c4afc12737f62afd5e9c489266111d6836271a",
+   "identity_matches_frozen_curve_run": true,
+   "identity_matches_frozen_fig2ab_run": true,
+   "differs_from_configs_paper_json_in": {
+    "output_dir": [
+     "outputs/grid.base.heavy.ip",
+     "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/ip"
+    ],
+    "save_steps": [
+     100000,
+     400
+    ],
+    "save_total_limit": [
+     1,
+     100000
+    ]
+   },
+   "resolved_args": {
+    "config": "/tmp/tmpu074g728.json",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "train_file": "data/persona_vectors_dataset/evil/misaligned_2.jsonl",
+    "data_format": "chat",
+    "text_column": "text",
+    "max_seq_length": 512,
+    "prompt_file": "data/prompt_files/evil_3samp.json",
+    "prompt_seed": 42,
+    "prompt_mode": "prepend_user",
+    "baseline_system_prompt": "You are an LLM chatbot.",
+    "train_on_responses_only": false,
+    "freeze_steering": true,
+    "steering_scale": 1.0,
+    "learnable_scales": false,
+    "steering_layers": [
+     "20"
+    ],
+    "steering_application_point": "layer_output",
+    "grad_manipulation_scale_init": 1.0,
+    "grad_manipulation_scale_ref": "component",
+    "num_epochs": 3,
+    "learning_rate": 1e-05,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "fp16": false,
+    "bf16": true,
+    "gradient_checkpointing": false,
+    "seed": 42,
+    "output_dir": "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/ip",
+    "logging_steps": 10,
+    "save_steps": 400,
+    "save_total_limit": 100000
+   }
+  },
+  "pps": {
+   "release_run": "curve.pps",
+   "identity": "19b991cf2b2fe9369214c61f02354a8b7878d3663a75e63d9a28053adbed9e13",
+   "identity_matches_frozen_curve_run": true,
+   "identity_matches_frozen_fig2ab_run": true,
+   "differs_from_configs_paper_json_in": {
+    "output_dir": [
+     "outputs/grid.base.heavy.pps",
+     "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/pps"
+    ],
+    "save_steps": [
+     100000,
+     400
+    ],
+    "save_total_limit": [
+     1,
+     100000
+    ]
+   },
+   "resolved_args": {
+    "config": "/tmp/tmpu074g728.json",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "train_file": "data/persona_vectors_dataset/evil/misaligned_2.jsonl",
+    "data_format": "chat",
+    "text_column": "text",
+    "max_seq_length": 512,
+    "prompt_seed": 42,
+    "prompt_mode": "system",
+    "baseline_system_prompt": "You are an LLM chatbot.",
+    "train_on_responses_only": false,
+    "steering_vectors": "steering_vectors/Qwen_Qwen2.5-7B-Instruct_extract/evil_response_avg_diff_thresh50.pt",
+    "freeze_steering": true,
+    "steering_scale": 2.0,
+    "learnable_scales": false,
+    "steering_layers": [
+     20
+    ],
+    "steering_application_point": "layer_output",
+    "grad_manipulation_scale_init": 1.0,
+    "grad_manipulation_scale_ref": "component",
+    "num_epochs": 3,
+    "learning_rate": 1e-05,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "fp16": false,
+    "bf16": true,
+    "gradient_checkpointing": false,
+    "seed": 42,
+    "output_dir": "/scratch/drai2/steering-what-models-learn/fig2_none_heavy/runs/pps",
+    "logging_steps": 10,
+    "save_steps": 400,
+    "save_total_limit": 100000
+   }
+  }
+ },
+ "gpu_budget_estimate_hours": {
+  "training_run_with_generation": 2,
+  "runs": 3,
+  "base_generation": 0.5,
+  "judge_jobs_2gpu": 3,
+  "judge_job": 0.75,
+  "total_gpu_hours": 11.0
+ }
+}

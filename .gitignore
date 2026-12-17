@@ -4,3 +4,4 @@ data/
 __pycache__/
 .venv/
 slurm-*.out
+fig2_none_heavy/runs/

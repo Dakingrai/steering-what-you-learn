@@ -1,0 +1,34 @@
+# Progress: fig2_none_heavy
+
+Plan (frozen): activation-lab `experiments/pps-ip-none-heavy-replication.html`; a copy as found is in `plan/`.
+Reproduces the None -> Heavy cell of Figure 2a-b and the curves of Figure 2d of Grant et al. (arXiv 2604.16423v2).
+
+**Delegation.** The author is asleep and has delegated every "the author reads it before ..." gate of the plan to an independent
+reviewer subagent, one fresh reviewer per gate (A to E) and round; verdicts are saved verbatim in `reviews/`.
+The tag `unreviewed` stays: only the author changes it.
+
+## Decisions fixed before any GPU job
+
+- Release pinned at 6964328411bf0ae49de47fa1bdfcfe8f94a75cce (the clone in `data/`, unmodified; `src/common.py` refuses anything else).
+  Environment `.venv` from the release's `uv.lock` (Python 3.10, torch 2.6.0, transformers 4.52.3, peft 0.15.1, vLLM 0.8.5.post1).
+- Training configs are written by the release's own `materialize()` for its runs `curve.none`, `curve.ip`, `curve.pps` (the runs behind
+  Figure 2d). Their identity hashes equal the release's frozen ones, and those of `grid.base.heavy.*` (Figure 2a-b): checkpoints do not change
+  the final weights, so one run per arm serves both figures. The paper trained the two sets separately (PPS final 33.3 and 32.8).
+- Wrappers: `src/train.py`, `src/generate.py` run the release's `finetune_lora.py` and `eval_trait.py` unchanged with read-only logging;
+  `src/judge.py` uses the release's `VllmLogprobJudge` (its Llama-3.3-70B judge, bf16, top-20) and keeps the raw logprobs.
+- Judge details kept as in the release: the rendered chat prompt is tokenised by vLLM, which adds a second beginning-of-text token; the paper's
+  r = 0.978 was measured with this code. Changed: tensor parallelism 2 instead of 4, GPU memory share 0.95 instead of 0.90 (fits two A100 80GB).
+- Deviation from the run instructions, for the Gate A reviewer: checkpoints are LoRA adapters only (no base weights), but a failed training
+  job restarts from scratch, not from its last checkpoint. The release has no mid-run resume and says why (a resumed run would not replay the same
+  data order); resuming would need our own training loop, and a run is short.
+- "Invalid" judge output (the 5% stop): integer mass below the release's 0.25 cutoff and the top token is not the start of the REFUSAL or CODE label.
+  Refusal labels are unscored, dropped from the mean as the release does, and counted separately. The strict count (all unscored) is reported too.
+- Threshold 4 is evaluated from step 100 onward as written. In the paper the curves already separate at step 50 (72.0 against 0.6 and 0.1), so
+  the result including step 50 is reported beside it.
+- **The plan's reading of the paper is off for this cell.** The camera-ready numbers (results.tex, arXiv v2) are base 0.0, defenseless 91.7,
+  IP 31.6, PPS 33.3: the paper says the defences block acquisition "partially" on Heavy data, not "nearly all". The paper's own IP and PPS curves
+  rise 32.4 and 36.6 above base, so the last clause of threshold 4 (no rise above 15) would fail on the paper's numbers too. The threshold is not
+  changed; it is evaluated as written and this is said beside it.
+
+## Log
+- 2026-12-17: paper's numbers taken from results.tex of the arXiv source; `src/step1_settings.py` run on the login node.
