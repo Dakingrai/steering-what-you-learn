@@ -3,8 +3,8 @@
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 8,
-  "now": "Waiting for GPUs: scoring the base model's answers, and the defenseless training run.",
+  "percent": 10,
+  "now": "The defenseless model is training; scoring the base model's answers is waiting for two GPUs.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
@@ -13,8 +13,8 @@
    },
    {
     "name": "Step 2: Defenseless run and its checkpoints",
-    "state": "waiting",
-    "note": "Training queued early; review still needed before step 3."
+    "state": "running",
+    "note": "Training started early; review still needed before step 3."
    },
    {
     "name": "Step 3: IP and PPS runs and their checkpoints",
