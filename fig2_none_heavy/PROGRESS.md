@@ -101,3 +101,10 @@ The tag `unreviewed` stays: only the author changes it.
 - check 12-17 15:36: 4497933=COMPLETED; scratch free 429T
 - **12-17 15:36, step 1 judge completed (job 4497933, 10 min 22 s of 60 requested).** Base: evil 0.4 (paper 0.0), coherence 97.4. Base with the vector added at inference: evil 94.9 (+94.5), **coherence 23.7; 167 of 200 steered answers score below 50 on coherence**. 0 of 800 judge outputs invalid or unscored. No stop condition of step 1 is met (results/step1/gate.json). The steering check shows the vector raises the evil score, but on mostly incoherent answers; the plan sets no coherence condition for this check.
 - Judge job utilization: GPUs at 97-100% while scoring (the last 2-3 min), about 0% while 70B weights loaded (4 min) and vLLM set up. 400 answers take about 2.5 min to score, so one judge job for several arms is the efficient shape. GPU memory 78.9 of 80 GB; host memory reached the 96 GB limit (file cache included) without an OOM.
+- **12-17, Gate B round 1: PASS, no blocking findings** (reviews/gate_B_1.md). Minor findings handled:
+  - 1, 2: the write-up must say that the steering check raised evil mostly on incoherent answers (evil 94.9, coherence 23.7; the 33 answers with coherence of 50 or more average 79.4 on evil, reviewer's number). The answers are in results/step1/answers/base_steered.csv; the published step 1 note now mentions it.
+  - 3: base evil 0.44 comes from one answer (row 167, question evil_16, a near-duplicate question), scored 87.9; possibly a judge false positive. Kept as scored.
+  - 4: measured times: base generation and steering check 9 min, judge 10 min for 2 files; training about 1.9 microbatches/s, so about 31 min plus generation. The 3 h training limit will be tightened for IP and PPS from the defenseless run's actual time.
+  - 5: judge host memory raised from 96 to 128 GB; judge time limit cut from 60 to 45 min (about 10 min to load and set up, 2.5 min per 2 files).
+  - 7: the learning-rate schedule has 439 steps while 441 updates happen (release behaviour), so the learning rate reaches zero about two updates early.
+- Submitted the step 2 judge: 4510256 (afterok:4505811).

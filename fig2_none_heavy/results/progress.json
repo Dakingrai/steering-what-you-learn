@@ -3,18 +3,18 @@
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 18,
-  "now": "Step 1 is scored and under independent review; the defenseless model is training.",
+  "percent": 22,
+  "now": "Step 1 passed its review; the defenseless model is training and will then be scored.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
-    "state": "running",
-    "note": "Base evil 0.4 (paper 0.0); no stop condition met; under review."
+    "state": "done",
+    "note": "Base evil 0.4 (paper 0.0). Steering gave 94.9, but mostly incoherent answers."
    },
    {
     "name": "Step 2: Defenseless run and its checkpoints",
     "state": "running",
-    "note": "Training started early; review still needed before step 3."
+    "note": "Training running; review needed before step 3."
    },
    {
     "name": "Step 3: IP and PPS runs and their checkpoints",
