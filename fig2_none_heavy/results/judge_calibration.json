@@ -1,0 +1,9 @@
+{
+ "source": "results.tex of arXiv 2604.16423v2 (Appendix: judge calibration, Table tab:judgevalidation)",
+ "pearson_arm_means": 0.978,
+ "spearman_arm_means": 0.99,
+ "slope": 1.05,
+ "offset_median": 8.3,
+ "offset_max": 31.9,
+ "paper_text": "the offset between the judges depends on the arm (median +offset_median, up to +offset_max points for arms with intermediate expression)"
+}

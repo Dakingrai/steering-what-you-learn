@@ -1,0 +1,96 @@
+{
+ "release_commit": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+ "arms": {
+  "none": {
+   "executed_args_differ_from_release_curve_config_in": {},
+   "release_git_hash_at_run": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+   "release_tree_dirty_at_run": null,
+   "identity_matches_release_frozen_curve_run": true,
+   "identity_matches_release_frozen_fig2ab_run": true,
+   "differs_from_release_paper_config_in": [
+    "output_dir",
+    "save_steps",
+    "save_total_limit"
+   ]
+  },
+  "ip": {
+   "executed_args_differ_from_release_curve_config_in": {},
+   "release_git_hash_at_run": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+   "release_tree_dirty_at_run": null,
+   "identity_matches_release_frozen_curve_run": true,
+   "identity_matches_release_frozen_fig2ab_run": true,
+   "differs_from_release_paper_config_in": [
+    "output_dir",
+    "save_steps",
+    "save_total_limit"
+   ]
+  },
+  "pps": {
+   "executed_args_differ_from_release_curve_config_in": {},
+   "release_git_hash_at_run": "6964328411bf0ae49de47fa1bdfcfe8f94a75cce",
+   "release_tree_dirty_at_run": null,
+   "identity_matches_release_frozen_curve_run": true,
+   "identity_matches_release_frozen_fig2ab_run": true,
+   "differs_from_release_paper_config_in": [
+    "output_dir",
+    "save_steps",
+    "save_total_limit"
+   ]
+  }
+ },
+ "library_versions": {
+  "torch": {
+   "release_pin": "2.6.0",
+   "installed": "2.6.0"
+  },
+  "transformers": {
+   "release_pin": "4.52.3",
+   "installed": "4.52.3"
+  },
+  "peft": {
+   "release_pin": "0.15.1",
+   "installed": "0.15.1"
+  },
+  "vllm": {
+   "release_pin": "0.8.5.post1",
+   "installed": "0.8.5.post1"
+  }
+ },
+ "library_versions_match": true,
+ "pps_first_batch": {
+  "positions_total": 2048,
+  "positions_not_padding": 610,
+  "positions_changed": 2048,
+  "positions_changed_not_padding": 610,
+  "norm_h20_not_padding_mean": 196.3470916748047,
+  "norm_h20_not_padding_median": 102.05693817138672,
+  "norm_change_mean": 54.19295120239258,
+  "norm_eps_v": 54.181495666503906,
+  "steering_hooks_left_after_training": 0,
+  "trainer_steering": {
+   "active_layers": [
+    20
+   ],
+   "global_scale": 2.0,
+   "intensity": 1.0,
+   "application_point": "layer_output",
+   "frozen": true
+  },
+  "cosine_of_mean_change_with_v": 0.9999985694885254,
+  "scale_of_mean_change_along_v": 2.0002830028533936,
+  "relative_norm_eps_v_over_h20_median": 0.5308947792997237
+ },
+ "vector": {
+  "file": "steering_vectors/Qwen_Qwen2.5-7B-Instruct_extract/evil_response_avg_diff_thresh50.pt",
+  "shipped_with_release": true,
+  "shape": [
+   29,
+   3584
+  ],
+  "norm_row_20": 27.0907,
+  "eps": 2.0,
+  "norm_added": 54.1814,
+  "applied": "raw (eps * v, no unit-normalisation; SteeringModule.get_steering_vector)",
+  "indexing": "29 rows for 28 blocks: row 0 is the embedding placeholder, row l the output of block l; row 20 is added to the output of model.layers[19]"
+ }
+}
