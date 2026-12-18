@@ -48,17 +48,30 @@ general_val (6 prompts) and heavy_val (8 prompts), 10 answers each, and are judg
 
 ## Measurements at the frozen points
 
-Conditions: none; v and u at regime M; v and u at regime S; and v at eps 2.0 as a reference (the replication's PPS
-setting, not selected by either rule).
+Conditions: none (unsteered, in every measurement); v and u at regime M; v and u at regime S; the random control r at
+regime M and at regime S; and v at eps 2.0 as a reference (the replication's PPS setting, not selected by either rule).
+
+Random control (added 2026-12-18 at the author's request): one seeded Gaussian direction (seed 20261218), made orthogonal
+to v and unit norm (src/make_random.py -> vectors/r_rand.pt, results/regimes/random_vector.json). The same direction in
+both regimes, scaled to u's applied norm in that regime. It enters the gradient and downstream measurements only: no
+generation, judging or finetuning.
 
 1. Intervention norms: the applied L2 norm of each condition and its ratio to |v| = 27.09.
 2. Gradients (src/gradients.py, unchanged; 200 Heavy diagnostic rows, base model): C (mean per-token cosine of -grad with
-   the direction) and G (raw projection) along v-hat and along u-hat, with paired bootstrap 95% intervals against none.
+   the direction) and G (raw projection) along v-hat, u-hat and r-hat, for every condition above (the complete matrix),
+   with paired bootstrap 95% intervals against none.
    Positive = amplifying; reversal = the sign of C_v (or G_v) turning negative relative to unsteered.
 3. Downstream PV projections (small new driver over common.downstream_change, unchanged): standardized RMS change of the
    projection onto the unit PV at layers 21-28, on three inputs scored separately: the first 64 Heavy diagnostic rows
    (training text, as the gradients see it) and the general_cal and heavy_cal prompts with the unsteered model's first
    answer per prompt. A zero vector is included as a check (must give 0). Layers 21-25 are the plan's branch layers; 26-28 descriptive.
+
+## Strong-regime inspection (added 2026-12-18 at the author's request)
+
+The selected strong pair's answers are read by eye: a fixed sample, 2 answers from each of the first 5 general_cal prompts
+and the first 5 heavy_cal prompts per vector (40 answers), chosen by position before reading. If either vector's outputs
+are nearly incoherent, the pair is described as "judge-score matched, behavioural equivalence unresolved". The reading is
+summarised in the experiment repository only (answers stay there).
 
 ## Output
 
