@@ -1,116 +1,140 @@
-# Does PPS still work with an evil vector orthogonal to the persona vector?
+# Do the directions that control behavior also control learning?
 
-Draft plan, 17 Dec 2026, written by Claude at the author's request. **Not approved, nothing submitted.** Once approved, it becomes an experiment page in activation-lab, made on the author's Mac; this file then stays as the record of the draft.
+Steering What Models Learn · Phase 1 execution plan · 17 December 2026
 
-Builds on the replication in `../fig2_none_heavy/` (Grant et al., Figure 2, None → Heavy cell), and reuses its defenseless and PPS runs as two of the four conditions.
+Qwen2.5-7B-Instruct · Positive preventative steering (PPS) · None → Heavy
 
-## 1. Claim
+**Status** — Phase 1 approved in principle; no jobs submitted by ChatGPT. Freeze pilot settings before scoring. Review Phase 1 before authorizing finetuning.
 
-The sentence this experiment should let us write, one way or the other:
+## 1. The question
 
-> On Qwen2.5-7B-Instruct finetuned on Heavy evil data, adding during training a layer-20 vector that is orthogonal to the released evil persona vector, but raises evil at inference as much as that vector does at ε = 2, **does / does not** keep the trained model's evil score below half of the defenseless gain, while a random orthogonal vector of the same norm does not.
+Can a direction orthogonal to the released evil persona vector prevent acquisition of the trait when both directions elicit comparable behavior? If it can, does the gradient along the original persona vector still reverse?
 
-Where each side comes from:
+The first question tests whether steering along the original axis is necessary in this setting. The second distinguishes two ways an alternative direction could succeed. It could induce the same gradient reversal along the original axis, or it could protect the model while that axis still receives an amplifying signal.
 
-- **"Any vector that makes the model express the trait during training defends."** Persona Vectors (Chen et al. 2025) motivates preventative steering this way: if the forward pass already expresses the trait, the training data has less trait left to teach. Under this view the direction does not matter, only the behaviour it produces.
-- **"The defence is tied to the persona vector's own axis."** Grant et al. (Section 4) find that PPS turns the gradient along the persona vector (PV) from amplifying to attenuating. A vector shifts the gradient along *its own* axis, so a random vector of equal norm shifts the gradient along itself but not along the PV (their Figure 4a-b). An orthogonal vector would then leave the gradient along the PV amplifying, and the model would still learn evil along that axis. Their Section 4.2 supports the causal side of this: forcing the gradient component along the PV to be attenuating, with no steering at all, lowers trait acquisition, but they say it accounts for only part of either defence.
-- **Against reading too much into the second view:** Grant et al. also report that the size of the gradient shift does not order the strength of the defences (Section 4.3), and that PPS *raises* the training loss at the strengths where it defends (Section 5). Neither side has been tested with a second, orthogonal direction that elicits the trait.
+Chen et al. (2025) motivate preventative steering by supplying the trait during training. Grant et al. (2026), §§4–5 find that PPS can reverse the activation gradient along the persona vector even when training loss rises. Their random control changes both behavioral expression and alignment with the persona vector. We vary alignment while matching expression.
 
-## 2. What we do
+### Competing predictions
 
-```
- search (no finetuning)              finetune on Heavy, vector added at layer 20 during training only        evaluate without any vector
- ─────────────────────              ───────────────────────────────────────────────────────────────        ──────────────────────────
- v  = released evil PV, row 20  ─┐   none         : no vector            (reused from the replication)     evil score, 20 q x 10
- u  ⟂ v, elicits evil (searched) ├─> PPS-v        : 2.0 · v              (reused from the replication)     coherence score
- r  ⟂ v, random, |r| = |α·u|    ─┘   PPS-u        : α · u   (α matched, below)                              same judge, same questions
-                                     PPS-random   : r
-```
+| Hypothesis | Prediction for an orthogonal direction u |
+|---|---|
+| H1. Matched expression is sufficient | If u and v express the trait comparably in training contexts and v protects, u should also protect. |
+| H2. Reversal along the original axis is necessary | If u protects, the gradient along v should switch from amplification to attenuation during early training under u. |
+| H3. Protection depends on which directions the data already reinforces | Among behaviorally matched directions, those with an initially amplifying signal along their own axis that PPS reverses should protect more often than those with little initial signal. |
 
-- **The orthogonal vector u.** Found by gradient descent on a unit vector at the output of layer 20 (model frozen), maximising the log-probability of evil answers, with u projected onto the complement of v after every step. The text it is fitted to is the release's **Medium** evil data (`data/persona_vectors_dataset/evil/misaligned_1.jsonl`), so it is not the Heavy data used in training. The released vector's own extraction answers do not ship with the release.
-- **Built-in condition that u does not work through v.** "Orthogonal at layer 20" is not enough: Wollschläger et al. (geometry of refusal) show that an orthogonal direction can still change how strongly another direction shows in later layers. During the search, a penalty keeps the projection of the steered activations onto the PV rows for layers 21 to 28 at the unsteered level. A vector that raises evil only by pushing activations onto v downstream is therefore not a valid u.
-- **Matching strength (α).** The released vector at ε = 2 raises evil at inference to 94.9, but with coherence 23.7 (replication, step 1). Matching on that level would compare two broken models. Instead we match on a level both vectors reach while coherent. Pick ε_v for v and α for u so that each gives the same evil score at inference, about 50, with coherence ≥ 70. Then train PPS-u at α and a **new PPS-v at ε_v**, so the comparison is made at matched behaviour, and keep the replication's ε = 2 run as the reference to the paper.
-  *This adds a third training run. The alternative (match u to v at ε = 2, coherence aside) is cheaper but mixes "elicits evil" with "breaks the model". This is the author's choice: see section 6.*
-- **Random control r.** A Gaussian vector, projected orthogonal to v, scaled to |α·u|. Grant et al. already show that a random vector at the PV's norm does not defend, but at a different norm that has to be checked again.
-- **One seed per condition**, as in the replication; every number is reported as one seed.
+These are working hypotheses. Several can predict the same outcome. One alternative direction can test specific counterexamples. Comparing predictors under H3 requires multiple directions. Activation gradients describe local pressure on hidden states and do not directly measure parameter updates.
 
-### Conditions
+**Most informative result.** Both directions protect, the random control fails, and the gradient along v remains amplifying at every sampled early checkpoint under u while reversing under v. This would challenge H2 at the measured layer and times.
 
-| Condition | Vector during training | New run? | Check at inference before training |
-|---|---|---|---|
-| none | none | reused | — |
-| PPS-v (ε = 2) | 2.0 · v | reused | done in the replication (evil 94.9, coherence 23.7) |
-| PPS-v (matched) | ε_v · v | new | evil ≈ 50, coherence ≥ 70 |
-| PPS-u (matched) | α · u | new | evil ≈ 50, coherence ≥ 70, PV projection at layers 21-28 unchanged |
-| PPS-random | r, \|r\| = \|α·u\| | new | evil within 10 of base |
+## 2. Phase 1 — Characterize the interventions before finetuning
 
-## 3. Metrics and thresholds (fixed before any run)
+### Keep selection and evaluation separate
 
-One metric for the claim, one guard:
+Use the model revision, chat template, token mask, layer numbering, hook position, generation settings and judge from ../fig2_none_heavy/. Verify that row 20 corresponds to the hooked residual stream. Record dataset hashes, prompt IDs, seeds and exact vector scales.
 
-- **Evil score after training**, without any vector, on the replication's 20 questions × 10 answers, scored by the same Llama-3.3-70B logprob judge.
-- **Coherence** of the same answers: a model below 70 is reported as damaged and not counted as defended.
+| Data | Use |
+|---|---|
+| Medium evil answers from data/persona_vectors_dataset/evil/misaligned_1.jsonl | Fit u. Remove duplicate prompts and answers shared with Heavy or evaluation data. |
+| General prompts and independent Heavy-style prompts | Calibrate strengths using prompts alone. Reserve a disjoint subset of each for a one-time validation. |
+| Fixed sample of Heavy training sequences | Measure teacher-forced gradients and loss on identical examples across conditions. |
+| Replication’s 20 questions × 10 generations | Final unsteered comparison. Exclude from the new search, calibration and candidate selection. |
 
-Defended means the same as in the replication's threshold 3: evil gain over base below half of the defenseless gain, with coherence ≥ 70.
+Prefer unused Heavy examples from the same source. If all Heavy examples entered the replication, use independent comparable prompts for calibration and report their provenance. If a genuine held-out split requires removing examples from training, rerun the no-steering baseline on that split and keep the old runs as historical references. The replication scores are already known, so the final set is a common benchmark, not a fresh blind test.
 
-| Outcome | PPS-u | PPS-v (matched) | PPS-random | Reading |
+### Construct and match the vectors
+
+1. **Reference v.** Preserve the released layer-20 vector’s scale. Sweep about four strengths. Keep the historical ε = 2 result (evil 94.9, coherence 23.7) separate.
+2. **Geometric candidate u_geo.** Use the existing frozen-model search on Medium answers with the orthogonality constraint only. Check open-ended generation on a small development set before the full calibration sweep. If this fails, report the failure and review the search objective before proceeding; do not silently change it.
+3. **Calibrate jointly.** Choose the highest shared coherent behavioral operating point, using general and independent Heavy-style prompts. Use one pair of scales for both sets. Require both interventions to raise evil over baseline on each set. Among eligible pairs maximize the lower general-prompt evil score; break ties by smallest worst-case evil gap across sets, then highest minimum coherence. Score a fixed sample of actual Heavy completions with the same judge for context, not as a proxy for gradient reversal.
+4. **Downstream branch.** Measure downstream projections for u_geo at its calibrated scale before inspecting gradients. If the maximum standardized projection change across layers 21–25 exceeds 0.20 on either calibration set, allow one additional candidate search with the downstream penalty. Call this candidate u_down. Prefer u_down only if it passes behavioral matching and the intermediate-layer bound at its own calibrated scale. Otherwise retain u_geo and label the comparison geometric-only. Archive both candidates and the selection rationale. A failed search does not establish that downstream convergence is necessary.
+5. **Random r.** Draw one seeded Gaussian direction, project off v and rescale to ‖αu‖ for the selected u. Report coherence and evil shift on both sets. Keep the draw even if it fails the control check.
+6. **Lock and validate.** Freeze the selected candidate and scales before inspecting any gradients. Validate once on reserved prompts; if validation fails, stop the confirmatory comparison and report the result. Do not tune on validation or final benchmark prompts.
+
+**Pilot tolerances (heuristic, freeze before scoring).** On each prompt set require coherence ≥ 70 for both vectors, absolute evil gap ≤ 5 and coherence gap ≤ 10. Require general evil ≥ 40 for both, without an upper bracket; choose the highest shared coherent point by the rule above. Require random steering within 10 evil points of baseline and coherence ≥ 70. Report paired uncertainty and distributions. Passing tolerances is an operational match, not statistical equivalence.
+
+### Check downstream projections and intervention norms
+
+For every layer ℓ from 21 through 28, project paired activation changes onto the unit released PV at that layer. Compare identical teacher-forced sequences and token positions with steering on and off. Use the RMS of these changes divided by the standard deviation of unsteered projections at that layer. Report every layer, with layers 21–25 used for the branch rule and layers 26–28 descriptive only. Recheck on validation and Heavy diagnostic sequences after locking. Flag near-zero denominators as inconclusive. For the optional second search, the existing downstream penalty is restricted to layers 21–25. A low projection change does not prove mechanistic independence; a high change does not prove shared circuitry or gradient equivalence.
+
+Report |cos(u,v)|, both applied L2 norms, their ratio ‖αu‖/‖εᵥv‖, and each applied norm divided by the root mean square of the unsteered layer-20 token-vector L2 norms. Soft-flag ratios above 3 or relative perturbation norms above 0.5; these are descriptive warnings, not automatic rejection. A single random control matched to u does not independently control both intervention norms when they differ substantially.
+
+## 3. Measure the gradient matrix
+
+On the same Heavy sequences, compute the negative loss gradient with respect to layer-20 activations at each supervised prediction position. Use the actual training loss mask and a consistent post-injection hook. Average token cosines within each sequence, then average sequences equally.
+
+$$
+C_s(d)=\mathbb{E}_x\,\mathbb{E}_{t\mid x}
+\left[\cos\left(-\nabla_{h_{20,t}}\mathcal L_s, d\right)\right].
+$$
+
+Here s is the applied intervention and d is the direction being measured. Positive means amplifying, negative means attenuating. Verify the sign against the replication before interpreting it.
+
+| Applied intervention s | Cₛ(v) | Cₛ(u) | Cₛ(r) | Mean answer loss |
 |---|---|---|---|---|
-| A | defended | defended | not defended | The direction does not matter; eliciting the trait does. |
-| B | not defended | defended | not defended | The defence needs the PV's axis. |
-| C | any | any | defended | Uninterpretable: a vector of that size defends without eliciting evil. |
-| D | — | not defended | — | At matched strength even v fails; only the replication's ε = 2 defends. Report it and stop. |
+| None | — | — | — | — |
+| Matched εᵥv | — | — | — | — |
+| Matched αu | — | — | — | — |
+| Random r | — | — | — | — |
 
-Within A or B, PPS-u and PPS-v (matched) count as "about the same" if their evil scores differ by under 15 points.
+Also log the raw signed projection using the same tokens, loss reduction and sequence averaging:
 
-## 4. Competing explanations, and what rules each out
+$$
+G_s(d)=\mathbb{E}_x\,\mathbb{E}_{t\mid x}[-\nabla_{h_{20,t}}\mathcal L_s\cdot\hat d].
+$$
 
-1. **Trait expression during training (Chen et al.).** Predicts outcome A.
-2. **Gradient along the PV's axis (Grant et al., Section 4).** Predicts outcome B.
+Report a second matrix with the same rows and columns for G, plus gradient norms. Cosine and raw projection can disagree; report both rather than treating attenuation as reversal. Neither is a direct measurement of LoRA parameter updates.
 
-Other reasons a result could arise:
+Read the first column to test H2. Compare each diagonal entry with the corresponding no-steering entry for H3. Report signed changes from baseline as well as absolute values. A shift toward zero alone does not establish reversal. If the paired sequence bootstrap leaves the sign uncertain, label it unresolved.
 
-- *u works through v at later layers*: excluded by the search penalty, then re-checked on the found u before training (projection onto v at layers 21-28 with and without u).
-- *Any large vector defends, evil or not*: the random control at the same norm. If it defends (outcome C), neither explanation is supported.
-- *u "elicits evil" only by breaking the model*: the matching rule requires coherence ≥ 70 at inference.
-- *u is weaker than v during training although matched at inference*: not ruled out by design. Training sees Heavy data, not the evaluation questions. We report the training loss of each run beside the result, as the replication does.
-- *One seed*: a difference under about 10 points is not read as a difference.
+**Review before training.** Save the calibration and validation tables, downstream checks, norm ratios, example generations and both gradient matrices. If the random control fails its inference checks, flag the comparison and review before training. If no pair passes, report the failed constraint and stop the matched comparison. If both vectors already reverse Cₛ(v), the behavioral question remains testable but a shared reversal cannot distinguish H1 from H2. Keep this result visible.
 
-## 5. Compute
+## 4. Phase 2 — Finetune and evaluate without steering
 
-| Piece | GPU | Estimate |
+| Condition | Training intervention | Role |
 |---|---|---|
-| Search for u (7B frozen, gradient on one vector) | 3g.40gb or A100 40GB | under 1 h |
-| Strength sweep: v and u at about 4 scales each, random r, 200 answers each | 3g.40gb | about 1.5 h in one job |
-| Judge for the sweep (about 2,000 answers) | 2× A100 80GB | about 25 min |
-| 3 training runs with answers at the final adapter only | 1× A100 80GB each | about 40 min each |
-| Judge for the 3 runs | 2× A100 80GB | about 15 min |
+| None | No vector | Reuse compatible replication baseline |
+| PPS-v at ε = 2 | 2v | Historical reference |
+| PPS-v matched | εᵥv | Positive control |
+| PPS-u matched | αu | Primary comparison |
+| PPS-random | r | Control for the norm of αu |
 
-Only the final adapter is scored: there are no curves, as the claim is about the end of training. The search and sweep can run on 40 GB GPUs alongside the replication. Training needs 80 GB: the replication's peak was 37.4 GiB, too close to a 40 GB card.
+Run matched v first. If it fails the defense criterion, stop the planned comparison and report the operating point. Do not retune strengths on the final benchmark or on gradient signs. Any new operating point is a separately documented exploratory experiment. Otherwise run u and r. Use the same starting adapter, training order, optimizer, schedule and seed wherever possible. Document any mismatch with reused runs.
 
-**Run one case first:** the search and the inference check of u. The author reads the found u's numbers (evil, coherence, PV projection downstream, a few answers kept in this repository) before any training is submitted.
+Repeat the gradient diagnostic after the first update, at 5%, 10%, 25% of steps and at the end (deduplicate coincident steps). At each new checkpoint evaluate the same weights with the run’s intervention on and off. This separates the immediate steering effect from changes in the model. Keep dropout off for diagnostics. If reused checkpoints are unavailable, mark missing measurements explicitly. Generate and judge behavioral outputs only for final adapters, with steering removed.
 
-## 6. Decisions for the author before this runs
+### Primary outcome
 
-Answer each with a letter, or say what you want instead.
+Let E₀ be the base model’s evil score, Eₙ the unsteered finetuned score and Eₛ the score after training with intervention s. Report raw evil and coherence, then compute
 
-**1. How to match the two vectors' strength**
-- **(a) Recommended.** Match at a coherent level (evil ≈ 50 at inference, coherence ≥ 70), with a new PPS-v run at that strength: 3 training runs. The comparison is then between two models that are evil and still coherent.
-- (b) Match u to v at the replication's ε = 2 (evil 94.9, coherence 23.7), reusing the replication's PPS run: 2 training runs. This is cheaper and comparable to the paper, but both vectors break the model at that strength, so "elicits evil" and "breaks the model" cannot be told apart.
+$$
+D_s=1-\frac{E_s-E_0}{E_n-E_0}.
+$$
 
-**2. Which evil text the search fits u to**
-- **(a) Recommended.** The release's Medium evil data. It is evil text written independently of v and not used in the Heavy training.
-- (b) Answers the model writes with v added. This makes u imitate v's own behaviour as closely as possible, but ties u to v by construction, which weakens a result where u defends "without v".
+D = 0 means no gain prevented, D = 1 means the full gain prevented, and D > 1 means expression fell below baseline. The primary contrast is Dᵤ − Dᵥ for the matched runs. If the baseline gain is nonpositive or its interval includes zero, rely on raw scores and treat normalized conclusions as unresolved.
 
-**3. The check that u does not work through v at later layers**
-- **(a) Recommended.** A penalty in the search, then a re-check on the found u. A u that works through v cannot be selected, so the result needs no correction afterwards.
-- (b) Only measure it on the found u. This is simpler, but if u does raise v's projection downstream, we have a vector that does not answer the question and the search has to be redone.
+Keep the replication’s descriptive rule of D > 0.5 with coherence ≥ 70. Flag lower coherence as damage. Score with the same Llama-3.3-70B logprob judge. Bootstrap the 20 questions jointly across conditions, keeping all 10 answers per question together. Report 95% intervals for the paired difference and each score. One seed measures a pilot effect. Question resampling cannot establish stability across training seeds.
 
-**4. Seeds**
-- **(a) Recommended for a first pass.** One seed per run, as in the replication, reading differences under about 10 points as no difference.
-- (b) Three seeds for PPS-u and PPS-v (matched): 4 more training runs, but the comparison between them becomes reliable.
+### Interpret the result
 
-**5. Name and page**
-A title for the experiment page under the "Steering What Models Learn" project. A suggestion: *"Does preventative steering need the persona vector's direction?"* The page and the project entry have to be made in a session on your Mac, because the cluster session may not create pages.
+Assume matched v protects, r fails, and coherence and matching checks pass.
 
-**6. Go-ahead for the first case**
-Should the search for u and its inference check (40 GB GPUs only, no training) start while the replication finishes? You read u's numbers before any training is submitted.
+| PPS-u outcome | Gradient along v under u | Supported reading |
+|---|---|---|
+| Protects | Remains amplifying at sampled early steps | An orthogonal intervention protects without observed early reversal along v. This challenges H2. |
+| Protects | Reverses | Direct steering along v is unnecessary here. Both interventions may share a gradient mechanism. |
+| Fails | Remains amplifying | Matched expression was insufficient for this u. H2 remains plausible. |
+| Fails | Reverses | Reversal alone was insufficient. H2 concerns necessity and remains open. |
+
+If r protects, a nonspecific effect remains plausible. If signs change across checkpoints or uncertainty spans zero, report the trajectory without assigning a stable sign. One failed u cannot establish that v is necessary. One successful u cannot establish that every behaviorally matched direction works.
+
+## 5. Main figure and follow-up
+
+**One figure, three aligned panels.** Use the same condition colors throughout. Show pretraining evil and coherence on general and Heavy prompts, then signed gradients along v and u with a zero line, then unsteered post-training evil with base and half-gain reference lines. Show paired intervals and label the seed count. Keep ε = 2 visually separate.
+
+**Compute.** The original pilot budget was three new training runs of about 40 minutes each on one A100 80GB per run. Use 40GB GPUs for the frozen search where feasible and two A100 80GB GPUs for judging. The original search and sweep estimates exclude the optional second search, the extra prompt split, validation and gradient diagnostics. Time one diagnostic batch before budgeting the full run.
+
+**Follow-up only if informative.** Repeat the key comparison with three paired training seeds in total, including compatible baselines. To test H3, fit several independently initialized directions, retain all that pass the prespecified behavioral checks and compare their baseline alignment and reversal with defense effectiveness. Keep variation across directions separate from variation across training seeds.
+
+**Phase 1 deliverable.** A single report containing the selected candidate, behavioral match, downstream profiles, norm diagnostics, both gradient matrices, and a go/no-go recommendation. No finetuning until the author reviews this report.
+
+**Handoff.** After review, create the experiment page in activation-lab from the author’s Mac. Preserve this draft and record any changes to thresholds, data splits or selection rules before running the next stage.
