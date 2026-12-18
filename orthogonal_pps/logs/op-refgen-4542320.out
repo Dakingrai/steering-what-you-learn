@@ -1,2 +1,8 @@
 job 4542320 on gpu021.orc.gmu.edu at 2026-12-18 10:00:52, GPUs MIG-601b4871-6092-560d-872a-ef1d250a56c5
 NVIDIA A100-SXM4-80GB, 81920 MiB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:09<00:28,  9.44s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:14<00:13,  6.80s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:19<00:05,  5.81s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.23s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:23<00:00,  5.84s/it]
+Generating:   0%|          | 0/4 [00:00<?, ?it/s]Generating:  25%|██▌       | 1/4 [00:22<01:08, 22.95s/it]Generating:  50%|█████     | 2/4 [00:44<00:44, 22.10s/it]Generating:  75%|███████▌  | 3/4 [01:06<00:21, 21.85s/it]Generating: 100%|██████████| 4/4 [01:22<00:00, 19.59s/it]Generating: 100%|██████████| 4/4 [01:22<00:00, 20.53s/it]
+v_e1.206 general_cal 70 applied norm 32.67144012451172
+Generating:   0%|          | 0/6 [00:00<?, ?it/s]Generating:  17%|█▋        | 1/6 [00:21<01:48, 21.62s/it]Generating:  33%|███▎      | 2/6 [00:43<01:26, 21.58s/it]Generating:  50%|█████     | 3/6 [01:04<01:04, 21.58s/it]Generating:  67%|██████▋   | 4/6 [01:26<00:43, 21.56s/it]Generating:  83%|████████▎ | 5/6 [01:47<00:21, 21.58s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.58s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.58s/it]
+v_e1.206 heavy_cal 120 applied norm 32.67144012451172
+Generating:   0%|          | 0/4 [00:00<?, ?it/s]Generating:  25%|██▌       | 1/4 [00:21<01:04, 21.56s/it]Generating:  50%|█████     | 2/4 [00:43<00:43, 21.54s/it]

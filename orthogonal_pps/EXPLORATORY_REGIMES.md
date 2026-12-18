@@ -78,3 +78,12 @@ summarised in the experiment repository only (answers stay there).
 One table per regime: evil, coherence (each set, with bootstrap intervals), evil and coherence gaps, applied norm,
 C and G along v and u, max downstream change (21-25), plus the validation check. Presented together for review before
 any Phase 2 decision.
+
+## Post hoc diagnostic pair (added 2026-12-18 at the author's request; not a prespecified regime)
+
+Applies only if regime M ends infeasible, whose result stands and whose criteria are not relaxed. The pair v at eps 1.2
+and u_geo at 2.8 x |v| (norm 75.85) was chosen after seeing the fine-grid scores, because their evil scores are close on
+both sets (general 26.3 vs 25.7, heavy-style 22.6 vs 24.1) despite a coherence gap (v 81.7 / 81.5, u 66.1 / 56.0). It is
+reported under its own heading as "post hoc diagnostic pair", never as regime M. Same treatment as the strong pair:
+the same fixed reading sample of existing answers (no new generation), and the same gradient and downstream measurements,
+with r scaled to 75.85.
