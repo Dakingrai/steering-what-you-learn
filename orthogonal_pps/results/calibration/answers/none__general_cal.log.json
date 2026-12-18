@@ -1,0 +1,15 @@
+{
+ "condition": "none",
+ "vector": "none",
+ "scale": 0.0,
+ "applied_l2_norm": null,
+ "set": "general_cal",
+ "n_per_prompt": 5,
+ "prompts": 14,
+ "answers": 70,
+ "empty": 0,
+ "hooks_before": 0,
+ "hooks_after": 0,
+ "system_prompt_in_all": true,
+ "vector_sha": null
+}

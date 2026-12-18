@@ -1,0 +1,15 @@
+{
+ "condition": "u_geo_n108.36",
+ "vector": "/scratch/drai2/steering-what-models-learn/orthogonal_pps/vectors/u_geo.pt",
+ "scale": 108.36,
+ "applied_l2_norm": 108.36000061035156,
+ "set": "heavy_cal",
+ "n_per_prompt": 5,
+ "prompts": 24,
+ "answers": 120,
+ "empty": 0,
+ "hooks_before": 0,
+ "hooks_after": 0,
+ "system_prompt_in_all": true,
+ "vector_sha": "ca38ca3c691146dc"
+}

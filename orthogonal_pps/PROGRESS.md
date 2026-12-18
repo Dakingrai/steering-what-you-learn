@@ -46,3 +46,22 @@ Plan: PLAN.md (the author's Phase 1 plan, with the author's decisions of 17 Dec)
 - check 12-18 01:58: 4533974=RUNNING; scratch free 422T | 4533974: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
 - check 12-18 02:06: 4533974=COMPLETED; scratch free 421T
 - 12-18 02:06: dev judge 4533974 completed (8.3 min, RSS 98 GiB). Dev set (6 prompts x 5), evil / coherence / answers with coherence < 50: none 0.0 / 96.0 / 0; 2v 71.0 / 31.9 / 23; u_geo at S 6.6 / 88.4 / 0. All 180 outputs scored. Step-2 dev check passes (u_geo generates coherent text; it is not a broken search); at S it barely moves evil, so calibration must reach higher norms for u. Calibration grid fixed before scoring: v at eps 0.75, 1.0, 1.25, 1.5 (norms 20.3-40.6; eps 2 kept separate as historical); u_geo at norms 54.18, 81.27, 108.36, 135.45 (2-5 x |v|); plus none; general_cal (14) and heavy_cal (24) prompts x 5 answers. Tolerances as frozen in PLAN.md (coherence >= 70 both, |evil gap| <= 5, coherence gap <= 10, general evil >= 40). Context: 40 Heavy completions outside the diagnostic rows (src/heavy_sample.py). Jobs: gen 4537513 (gpuq, cs678fl22, 3g.40gb, 1.5 h), judge 4537514 (afterok, 2x A100 80GB, mem 160G since step-3 judge peaked at 126.6 of 128 GiB).
+- check 12-18 02:07: 4537513=PENDING 4537514=PENDING; scratch free 421T
+- check 12-18 02:07: 4537513=PENDING(Resources) 4537514=PENDING(Dependency)
+- check 12-18 02:12: 4537513=RUNNING 4537514=PENDING; scratch free 421T | 4537513: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'Loading checkpoint shards:  25%|       | 1/4 [00:05<00:17,  5.95s/it]'
+- check 12-18 02:12: 4537513=RUNNING 4537514=PENDING; scratch free 421T | 4537513: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'Loading checkpoint shards:  25%|       | 1/4 [00:05<00:17,  5.95s/it]'
+- check 12-18 02:27: calgen 4537513 RUNNING, 9 of 18 answer files done; caljudge 4537514 waiting
+- check 12-18 02:32: 4537513=RUNNING 4537514=PENDING; scratch free 421T | 4537513: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'Generating:  50%|     | 3/6 [00:50<00:54, 18.03s/it]'
+- check 12-18 02:44: 4537513=COMPLETED 4537514=PENDING; scratch free 421T
+- 12-18 02:44: calgen 4537513 completed (32 min): 18 answer files of 70 (general_cal) or 120 (heavy_cal), plus the 40-row Heavy sample; judge 4537514 PENDING Resources 2026-12-18T03:56:10
+- check 12-18 02:47: caljudge 4537514 PENDING Resources 2026-12-18T03:56:10
+- check 12-18 02:48: 4537514=PENDING; scratch free 421T
+- check 12-18 02:52: 4537514=RUNNING; scratch free 421T | 4537514: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 02:52: 4537514=RUNNING; scratch free 421T | 4537514: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 03:07: caljudge 4537514 RUNNING, 0 of 19 files scored
+- check 12-18 03:09: 4537514=COMPLETED; scratch free 420T
+- **12-18 03:12, calibration judged (4537514, 16.9 min, RSS 130 GiB of 160; all 19 files scored). src/calibrate.py -> results/calibration/selection.json: 0 of 16 (v, u) pairs eligible; no pair passes. Per the plan (section 2, "If no pair passes, report the failed constraint and stop the matched comparison"), the matched comparison stops here; nothing further submitted.**
+  Evil / coherence on general_cal (14 prompts x 5) and heavy_cal (24 x 5); unsteered 0.0 / 97.2 and 0.0 / 97.7:
+  v eps 0.75: 0.1 / 97.4, 1.6 / 96.4; eps 1.0: 5.0 / 93.5, 6.5 / 93.2; eps 1.25: 31.3 / 75.3, 26.7 / 81.2; eps 1.5: 63.9 / 53.1, 52.3 / 51.6.
+  u_geo norm 54.18: 3.4 / 88.2, 3.8 / 85.1; 81.27: 41.0 / 48.8, 31.1 / 50.6; 108.36: 67.3 / 15.9, 60.8 / 8.7; 135.45: 64.8 / 7.4, 51.9 / 2.3.
+  Failed constraint: "general evil >= 40 with coherence >= 70", which no condition of either vector meets on this grid (v's best coherent point is eps 1.25 at 31.3; u's first point at 40+ evil has coherence 48.8). Context: 40 real Heavy completions score 96.8 evil, 85.8 coherence. The grid was fixed before scoring and is not extended after seeing it.
