@@ -1,0 +1,7 @@
+# orthogonal_pps progress log
+
+Plan: PLAN.md (the author's Phase 1 plan, with the author's decisions of 17 Dec). Phase 2 (finetuning) is not to be submitted before the author reviews the Phase 1 results.
+
+- 12-17: data splits written by src/prep_data.py (results/data_splits.json). Medium and Heavy share all 4,665 user prompts and no answer, so "remove prompts shared with Heavy" cannot apply literally; Medium rows whose prompt is in the 200-row Heavy diagnostic sample are excluded from the search instead (4,411 search rows, 64 dev rows, 6 dev-generation prompts). General prompts: the release's 20 evil "eval" questions (14 calibration, 6 validation), disjoint from the 20 reporting questions. Heavy-style prompts: 32 written for this experiment (data/heavy_style_prompts.json; 24 calibration, 8 validation); 4 first drafts were replaced as paraphrases of Heavy prompts.
+- 12-17: at the author's request, nothing is stored on the login node or in the home directory. Scratch files moved from /tmp to ../scratch/ (git-ignored); sanity checks run as Slurm jobs, not on the login node. Earlier gate reviews of fig2_none_heavy name /tmp/.../scratchpad paths; the same files are now under ../scratch/.
+- 12-17: sanity job 4529374 (contrib-gpuq, 3g.40gb, 30 min): src/search.py on the real model with 20 steps and the penalty on, writing results/sanity/. Checks: placement against the release's hook, projection known answer, zero-vector projection change, row 20 separates Heavy evil from normal answers, gradient finite and non-zero, cos(u, v) = 0.

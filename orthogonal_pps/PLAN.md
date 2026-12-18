@@ -4,7 +4,18 @@ Steering What Models Learn · Phase 1 execution plan · 17 December 2026
 
 Qwen2.5-7B-Instruct · Positive preventative steering (PPS) · None → Heavy
 
-**Status** — Phase 1 approved in principle; no jobs submitted by ChatGPT. Freeze pilot settings before scoring. Review Phase 1 before authorizing finetuning.
+**Status** — Phase 1 approved; Phase 2 pending review.
+
+## Author decisions, 17 December 2026
+
+These settle four points the draft left open. They take precedence over the text below where the two differ.
+
+1. **Implementation.** The frozen-model search and the downstream penalty are written from scratch for this experiment (they did not exist; "existing" below refers to this code). Before Phase 1 jobs are submitted, minimal sanity checks cover orthogonality, gradient flow, intervention placement and the downstream projection measurement. No general-purpose framework.
+2. **Checkpoints.** The replication runs stay unchanged. Their checkpoints at the first update, 5%, 10% and 25% of steps do not exist and are marked missing. New Phase 2 runs save the proposed checkpoints in addition to the release's.
+3. **Heavy-style calibration prompts.** Independent, comparable prompts that do not overlap with the training data, the Medium search data or the final evaluation questions. The set is small, and its source and construction are documented.
+4. **Status** changed to the line above.
+
+Phase 1 runs first: implementation, sanity checks, then the frozen-model experiments. No finetuning job is submitted until the Phase 1 results are reviewed. The implementation stays minimal and the scope does not grow.
 
 ## 1. The question
 
