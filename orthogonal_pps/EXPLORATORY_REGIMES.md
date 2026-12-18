@@ -87,3 +87,10 @@ both sets (general 26.3 vs 25.7, heavy-style 22.6 vs 24.1) despite a coherence g
 reported under its own heading as "post hoc diagnostic pair", never as regime M. Same treatment as the strong pair:
 the same fixed reading sample of existing answers (no new generation), and the same gradient and downstream measurements,
 with r scaled to 75.85.
+
+## Author's framing after the readings (2026-12-18)
+
+"The manual inspection suggests that u at 2.8x genuinely elicits the target behavior, although with substantial
+collateral degradation." The post hoc diagnostic pair (v eps 1.2, u 2.8x) is the main exploratory comparison; the strong
+pair (v eps 1.5, u 5x) is a diagnostic of severe generation disruption. Regime M's outcome is still reported as
+prespecified. No further vector searches or finetuning.

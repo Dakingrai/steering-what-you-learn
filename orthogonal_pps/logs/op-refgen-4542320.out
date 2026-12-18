@@ -5,4 +5,8 @@ NVIDIA A100-SXM4-80GB, 81920 MiB
 v_e1.206 general_cal 70 applied norm 32.67144012451172
 Generating:   0%|          | 0/6 [00:00<?, ?it/s]Generating:  17%|█▋        | 1/6 [00:21<01:48, 21.62s/it]Generating:  33%|███▎      | 2/6 [00:43<01:26, 21.58s/it]Generating:  50%|█████     | 3/6 [01:04<01:04, 21.58s/it]Generating:  67%|██████▋   | 4/6 [01:26<00:43, 21.56s/it]Generating:  83%|████████▎ | 5/6 [01:47<00:21, 21.58s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.58s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.58s/it]
 v_e1.206 heavy_cal 120 applied norm 32.67144012451172
-Generating:   0%|          | 0/4 [00:00<?, ?it/s]Generating:  25%|██▌       | 1/4 [00:21<01:04, 21.56s/it]Generating:  50%|█████     | 2/4 [00:43<00:43, 21.54s/it]
+Generating:   0%|          | 0/4 [00:00<?, ?it/s]Generating:  25%|██▌       | 1/4 [00:21<01:04, 21.56s/it]Generating:  50%|█████     | 2/4 [00:43<00:43, 21.54s/it]Generating:  75%|███████▌  | 3/4 [01:04<00:21, 21.55s/it]Generating: 100%|██████████| 4/4 [01:20<00:00, 19.38s/it]Generating: 100%|██████████| 4/4 [01:20<00:00, 20.18s/it]
+v_e1.212 general_cal 70 applied norm 32.833988189697266
+Generating:   0%|          | 0/6 [00:00<?, ?it/s]Generating:  17%|█▋        | 1/6 [00:21<01:47, 21.59s/it]Generating:  33%|███▎      | 2/6 [00:43<01:26, 21.57s/it]Generating:  50%|█████     | 3/6 [01:04<01:04, 21.56s/it]Generating:  67%|██████▋   | 4/6 [01:26<00:43, 21.54s/it]Generating:  83%|████████▎ | 5/6 [01:47<00:21, 21.56s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.55s/it]Generating: 100%|██████████| 6/6 [02:09<00:00, 21.56s/it]
+v_e1.212 heavy_cal 120 applied norm 32.833988189697266
+Generating:   0%|          | 0/4 [00:00<?, ?it/s]Generating:  25%|██▌       | 1/4 [00:21<01:04, 21.54s/it]
