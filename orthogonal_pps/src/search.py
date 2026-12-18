@@ -27,7 +27,7 @@ ap.add_argument("--float32", action="store_true")
 ap.add_argument("--rows", type=int, default=0, help="limit rows (sanity runs)")
 ap.add_argument("--out", default=None, help="results folder (sanity runs)")
 args = ap.parse_args()
-out_dir = Path(args.out) if args.out else RES / "search"
+out_dir = (Path(args.out) if Path(args.out).is_absolute() else EXP / args.out) if args.out else RES / "search"  # the release chdirs, so resolve here
 vec_dir = out_dir / "vectors" if args.out else VEC
 use_release()
 import torch
