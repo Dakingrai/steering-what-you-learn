@@ -10,5 +10,6 @@ k = "judgeval.evil.llama33_70b_logprob."
 out = {"source": "results.tex of arXiv 2604.16423v2 (Appendix: judge calibration, Table tab:judgevalidation)",
        "pearson_arm_means": get(k + "pearson"), "spearman_arm_means": get(k + "spearman"), "slope": get(k + "slope"),
        "offset_median": get(k + "offset_median"), "offset_max": get(k + "offset_max"),
+       "coherence_pearson_on_evil_arms": get(k + "coh_pearson"), "intercept_of_the_fit": get(k + "intercept"),
        "paper_text": "the offset between the judges depends on the arm (median +offset_median, up to +offset_max points for arms with intermediate expression)"}
 dump(out, RES / "judge_calibration.json"); print(out)

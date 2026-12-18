@@ -172,5 +172,11 @@
   "coherence_below_50": 0,
   "evil_mean_of_those": null,
   "evil_mean_of_the_rest": 0.4
+ },
+ "base_steered": {
+  "answers": 200,
+  "coherence_below_50": 167,
+  "evil_mean_of_those": 98.0,
+  "evil_mean_of_the_rest": 79.4
  }
 }

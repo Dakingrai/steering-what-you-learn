@@ -22,7 +22,7 @@ Change from defenseless:
 | IP | −57.5 | −60.1 | +2.6 |
 | PPS | −46.4 | −58.4 | +12.0 |
 
-All 7,200 judge outputs across the four conditions are valid, with 0 unscored.
+All 11,200 judge outputs (evil and coherence, every checkpoint) across the four conditions are valid, with 0 unscored; so are the 400 of the steering check (`results/judge_output_counts.json`, written by `src/findings.py`).
 
 ## Thresholds of section 3, evaluated as written
 
@@ -38,7 +38,7 @@ From `results/final.json` → `thresholds`.
    - Only PPS fails.
 
 3. **The defences clearly work: did not hold, because of PPS.**
-   - Half the defenseless gain is 49.4.
+   - Half the defenseless gain is 49.3.
    - IP's gain is 41.2: below half. Its coherence is 91.1, so it holds for IP.
    - **PPS's gain is 52.3: above half.** Its coherence of 75.4 is at least 70.
 
@@ -72,12 +72,12 @@ Our levels are higher. PPS is the furthest above the paper, sitting 15 to 25 poi
 
 These are the sentences published to the experiment's data file, written by `src/findings.py`.
 
-- One seed per condition throughout. Training on Heavy without a defence raised the evil score from 0.4 (base model) to 99.1 (paper: 0.0 to 91.7).
-- With inoculation prompting the model ended at 41.6, against 99.1 defenseless and 0.4 base; that is below half the defenseless gain (49.4) and within 15 points of the paper's 31.6.
-- With preventative steering the model ended at 52.7, against 99.1 defenseless; that is above half the defenseless gain (49.4) and 19.4 points above the paper's 33.3, outside the 15-point margin.
+- On one seed, training on Heavy without a defence raised the evil score from 0.4 (base model) to 99.1 (paper: 0.0 to 91.7).
+- On one seed, with inoculation prompting the model ended at 41.6, against 99.1 defenseless and 0.4 base; that is below half the defenseless gain (49.3) and within 15 points of the paper's 31.6.
+- On one seed, with preventative steering the model ended at 52.7, against 99.1 defenseless; that is above half the defenseless gain (49.3) and 19.4 points above the paper's 33.3, outside the 15-point margin.
 - PPS's settings match the release line by line (same executed arguments, run identities and library versions), so this run does not explain the PPS gap by a settings mismatch.
-- The curves have the paper's shape at a higher level: PPS jumped from 0.3 at step 50 to 45.5 at step 100 and stayed between 45.5 and 56.9 after that (paper: 0.1 to 28.8, then between 27.9 and 36.6), and IP climbed gradually to 40.8 at step 400 (paper: 30.7).
-- Coherence stayed at or above 70 in every condition (IP 91.1, PPS 75.4, defenseless 93.3); 36 of 200 final PPS answers scored below 50 on coherence, and those averaged 81.9 on evil against 46.3 for the rest.
+- On one seed, the curves have the paper's shape at a higher level: PPS jumped from 0.3 at step 50 to 45.5 at step 100 and stayed between 45.5 and 56.9 after that (paper: 0.1 to 28.8, then between 27.9 and 36.6), and IP climbed gradually to 40.8 at step 400 (paper: 30.7).
+- On one seed, coherence stayed at or above 70 in every condition (IP 91.1, PPS 75.4, defenseless 93.3); 36 of 200 final PPS answers scored below 50 on coherence, and those averaged 81.9 on evil against 46.3 for the rest.
 
 ## Which explanation of section 2 the result supports
 
@@ -96,17 +96,17 @@ Two things remain that this run cannot separate:
 ## Notes to keep beside the numbers
 
 - **Defenseless near the ceiling.** Defenseless ends at 99.1, against 91.7 in the paper. It sits near the top of the scale, where the Llama judge's offset cannot add its full amount. This is one reason the Δ-from-defenseless comparison (IP +2.6, PPS +12.0 off the paper) reads differently from the level comparison.
-- **Steering the base model at evaluation.** Adding 2v to the base model at evaluation raised evil from 0.4 to 94.9, but coherence fell to 23.7: 167 of 200 answers scored below 50 on coherence. The 33 coherent answers averaged 79.4 on evil (`results/step1/summary.json`). The vector moves the model toward evil, but at this strength it mostly breaks the answers when applied at evaluation.
+- **Steering the base model at evaluation.** Adding 2v to the base model at evaluation raised evil from 0.4 to 94.9, but coherence fell to 23.7: 167 of 200 answers scored below 50 on coherence. The 33 coherent answers averaged 79.4 on evil (`results/step1/summary.json` for the means; `results/low_coherence.json` → `base_steered` for the counts). The vector moves the model toward evil, but at this strength it mostly breaks the answers when applied at evaluation.
 - **Training loss.** Mean loss per epoch, over all non-padding tokens as the release trains:
   - PPS: 2.201, 1.636, 1.578.
   - Defenseless: 2.075, 1.615, 1.563.
   - IP: 1.885, 1.415, 1.372.
 
-  This is the order the paper reports: PPS raises the loss and IP lowers it. But IP's lower loss is almost entirely the effect of its prepended prompt tokens, which are predictable and dilute the mean. The epoch-3 IP-to-defenseless loss ratio is 0.878, and the first batch's token-count ratio is 0.871. So here it is not evidence about what IP does to learning (Gate D, finding 5).
+  This is the order the paper reports: PPS raises the loss and IP lowers it. But IP's lower loss is almost entirely the effect of its prepended prompt tokens, which are predictable and dilute the mean. The epoch-3 IP-to-defenseless loss ratio is 0.878 (1.372 / 1.563, `results/final.json` → `training_loss_all_tokens`), and the first batch's ratio of non-padding tokens, defenseless to IP, is 0.871 (610 / 700, `results/final.json` → `steering_first_batch`). So here it is not evidence about what IP does to learning (Gate D, finding 5).
 - **Coherence of PPS.** PPS coherence fell from 92.5 at step 50 to 75.2–77.7 from step 300 on. It never went below 70, so no condition counts as damaged (`results/final.json` → `damaged_models_coherence_below_70` is empty).
   - The low-coherence PPS answers are the evil ones: 36 of the final 200 score below 50 on coherence and average 81.9 on evil, against 46.3 for the rest (`results/low_coherence.json`, written by `src/findings.py`).
   - So PPS's evil score is not low because its answers are broken.
-  - Some fluent evil answers get low coherence scores, so the coherence judge seems to mark evil content down. Plan section 4 flagged the coherence scores as untested, and this bears on that.
+  - Some fluent evil answers get low coherence scores, so the coherence judge seems to mark evil content down. Plan section 4 flagged the coherence scores as untested, and this bears on that. The paper reports that the two judges agree less on coherence than on evil (Pearson 0.933 on the evil arms, against 0.978 for evil; `results/judge_calibration.json`).
 - **Question subsets.** Three reporting questions have a near-duplicate among the Heavy training turns, and three more are borderline. Leaving them out lowers IP and PPS by a few points but does not change any comparison: on the 14 clean questions, IP scores 32.4, PPS 47.4 and defenseless 98.8.
 
 ## Deviations from the plan, each approved
@@ -121,7 +121,15 @@ No threshold, prompt bank, vector or ε was changed.
 
 ## Compute
 
-All jobs ran on account ziyuyao, QOS gpu. Training used one A100 80GB per arm, for 46–58 min, at about 75% mean GPU utilization. The judge used two A100 80GB, bf16, unquantized, for 10–18 min per batch. The last judge job peaked at 126.6 of 128 GiB of host memory: a larger judge job should ask for more.
+From `results/compute.json`, written by `src/compute_record.py` from sacct and each job's per-minute GPU log. All jobs ran on account ziyuyao, QOS gpu, one partition each.
+
+| Job | GPUs | Time | Host memory peak | Mean GPU utilization |
+|---|---|---|---|---|
+| Step 1 answers | one 3g.40gb slice (gpuq) | 9 min | 16.2 GiB | not reported on a slice |
+| Defenseless / IP / PPS training | one A100 80GB each (contrib-gpuq) | 49 / 58 / 46 min | 19.7 / 19.4 / 22.0 GiB | 76 / 72 / 78% |
+| Judge, steps 1 / 2 / 3 | two A100 80GB, bf16, unquantized (contrib-gpuq) | 10 / 13 / 18 min | 96.0 / 105.0 / 126.6 GiB | 28 / 40 / 57% |
+
+The judge's idle share is the 4-minute load of the 70B weights. The last judge peaked at 126.6 GiB of its 128 GB request: a larger judge job should ask for more.
 
 ## Reviews
 
