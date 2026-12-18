@@ -139,3 +139,16 @@ The tag `unreviewed` stays: only the author changes it.
 - check 12-17 20:10: 4529374=PENDING; scratch free 425T
 - check 12-17 20:12: 4521305=COMPLETED 4521307=PENDING 4529374=PENDING 4529397=PENDING; scratch free 425T
 - **12-17 20:05 and 20:11, PPS (job 4521306, 46 min) and IP (job 4521305, 58 min) completed, not preempted.** 9 answer files each, 200 answers each, none empty; no hook and no defence prompt at evaluation. Training-time defence records in results/{ip,pps}/train_diagnostics.json (checked at Gate D). GPU utilization over each whole job about 75% (training near 100%, generation 50-65%). Judge 4521307 now pending on Priority.
+- check 12-17 20:12: 4521307=PENDING 4529374=PENDING 4529397=PENDING; scratch free 425T
+- check 12-17 20:30: 4529374=PENDING; scratch free 425T
+- check 12-17 20:32: 4521307=PENDING 4529374=PENDING 4529397=PENDING; scratch free 425T
+- check 12-17 20:50: 4529374=PENDING; scratch free 425T
+- check 12-17 20:52: 4521307=PENDING 4529374=PENDING 4529397=PENDING; scratch free 425T
+- check 12-17 21:10: 4529374=PENDING; scratch free 425T
+- check 12-17 21:12: 4521307=PENDING 4529374=PENDING 4529397=PENDING; scratch free 425T
+- check 12-17 21:30: 4529374=PENDING; scratch free 424T
+- check 12-17 21:31: 4521307=RUNNING 4529374=PENDING 4529397=PENDING; scratch free 424T | 4521307: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-17 21:31: 4521307=RUNNING 4529397=PENDING; scratch free 424T | 4521307: no training loss line; checkpoints 0; gpu 0% util, 0 MiB; log 0 min old; last 'INFO 12-17 21:31:44 [__init__.py:239] Automatically detected platform cuda.'
+- check 12-17 21:49: 4521307=COMPLETED 4529397=PENDING; scratch free 424T
+- check 12-17 21:50: 4529374=PENDING; scratch free 424T
+- **12-17 21:49, judge 4521307 (IP and PPS, 18 sets) completed in 17.7 min.** 0 invalid or unscored of 3,600 evil and 3,600 coherence outputs. Max RSS 126.6 GiB of the 128G request (close to the limit; no OOM). Mean GPU util 58% over 35 samples (weight load idle). Scored with `src/score.py results/ip results/pps`. Final evil / coherence: IP 41.6 / 91.1 (paper 31.6), PPS 52.7 / 75.4 (paper 33.3). IP curve 0.5, 8.1, 13.8, 20.8, 27.0, 29.4, 39.4, 40.8, final 41.6; PPS 0.3, 45.5, 47.3, 50.3, 49.1, 55.4, 51.8, 56.9, final 52.7. Thresholds are evaluated in step 4 by evaluate.py, not here. Next: Gate D.

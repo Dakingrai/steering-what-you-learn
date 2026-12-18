@@ -3,8 +3,8 @@
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 45,
-  "now": "The defenseless run passed review; IP and PPS are queued to train.",
+  "percent": 70,
+  "now": "IP and PPS are trained and scored; their checks are under review.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
@@ -19,7 +19,7 @@
    {
     "name": "Step 3: IP and PPS runs and their checkpoints",
     "state": "running",
-    "note": "Both runs queued."
+    "note": "Final evil: IP 41.6, PPS 52.7, defenseless 99.1; one seed."
    },
    {
     "name": "Step 4: Figures beside the paper's",
