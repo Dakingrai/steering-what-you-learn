@@ -1,10 +1,10 @@
 {
- "state": "partial",
+ "state": "complete",
  "date": "2026-12-17",
  "progress": {
   "updated": "17 Dec",
-  "percent": 90,
-  "now": "Results and figures are written and under final review.",
+  "percent": 100,
+  "now": "The replication is complete: IP held up, PPS defended only partly.",
   "steps": [
    {
     "name": "Step 1: Set-up, settings, paper's numbers and base model",
@@ -23,8 +23,8 @@
    },
    {
     "name": "Step 4: Figures beside the paper's",
-    "state": "running",
-    "note": "IP within the paper's margins; PPS 19 points above the paper."
+    "state": "done",
+    "note": "IP within the 15-point margins; PPS 19 points above the paper."
    }
   ]
  }

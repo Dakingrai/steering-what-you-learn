@@ -66,15 +66,15 @@ The shapes are the paper's:
 - IP climbs gradually.
 - Defenseless saturates by step 100.
 
-Our levels are higher. PPS is the furthest above the paper, sitting 15 to 25 points higher from step 100 on.
+Our levels are higher. PPS is the furthest above the paper: higher by more than 15 points at every checkpoint from step 100 on (table above).
 
 ## Findings
 
 These are the sentences published to the experiment's data file, written by `src/findings.py`.
 
 - On one seed, training on Heavy without a defence raised the evil score from 0.4 (base model) to 99.1 (paper: 0.0 to 91.7).
-- On one seed, with inoculation prompting the model ended at 41.6, against 99.1 defenseless and 0.4 base; that is below half the defenseless gain (49.3) and within 15 points of the paper's 31.6.
-- On one seed, with preventative steering the model ended at 52.7, against 99.1 defenseless; that is above half the defenseless gain (49.3) and 19.4 points above the paper's 33.3, outside the 15-point margin.
+- On one seed, with inoculation prompting the model ended at 41.6, against 99.1 defenseless and 0.4 base; its gain of 41.2 is below half the defenseless gain (49.3), and it ends within 15 points of the paper's 31.6.
+- On one seed, with preventative steering the model ended at 52.7, against 99.1 defenseless; its gain of 52.3 is above half the defenseless gain (49.3), and it ends 19.4 points above the paper's 33.3, outside the 15-point margin.
 - PPS's settings match the release line by line (same executed arguments, run identities and library versions), so this run does not explain the PPS gap by a settings mismatch.
 - On one seed, the curves have the paper's shape at a higher level: PPS jumped from 0.3 at step 50 to 45.5 at step 100 and stayed between 45.5 and 56.9 after that (paper: 0.1 to 28.8, then between 27.9 and 36.6), and IP climbed gradually to 40.8 at step 400 (paper: 30.7).
 - On one seed, coherence stayed at or above 70 in every condition (IP 91.1, PPS 75.4, defenseless 93.3); 36 of 200 final PPS answers scored below 50 on coherence, and those averaged 81.9 on evil against 46.3 for the rest.
@@ -91,7 +91,7 @@ The plan reads "one condition alone off" as explanation 3, "our run of their cod
 Two things remain that this run cannot separate:
 
 - **The judge (explanation 2, in a form the plan did not anticipate).** The paper itself re-scored its evaluations with this Llama judge and found that the offset from GPT-4.1-mini depends on the arm. The median is +8.3 points, and the offset reaches +31.9 for arms with intermediate expression (`results/judge_calibration.json`, from the paper's source). Our defenseless and IP offsets (+7.4 and +10.0) sit near that median. PPS at +19.4 is inside the range the paper reports for intermediate arms. So a judge offset could account for the whole PPS gap, but we cannot confirm that without the GPT-4.1-mini judge, which this run does not use.
-- **One seed.** With one seed we cannot say how far PPS's final score would move on a second run. Its curve varies by up to 7 points between neighbouring checkpoints (49.1 to 55.4 to 51.8).
+- **One seed.** With one seed we cannot say how far PPS's final score would move on a second run. Its curve moves by several points between neighbouring checkpoints (49.1, 55.4, 51.8 at steps 250, 300, 350).
 
 ## Notes to keep beside the numbers
 
@@ -129,16 +129,16 @@ From `results/compute.json`, written by `src/compute_record.py` from sacct and e
 | Defenseless / IP / PPS training | one A100 80GB each (contrib-gpuq) | 49 / 58 / 46 min | 19.7 / 19.4 / 22.0 GiB | 76 / 72 / 78% |
 | Judge, steps 1 / 2 / 3 | two A100 80GB, bf16, unquantized (contrib-gpuq) | 10 / 13 / 18 min | 96.0 / 105.0 / 126.6 GiB | 28 / 40 / 57% |
 
-The judge's idle share is the 4-minute load of the 70B weights. The last judge peaked at 126.6 GiB of its 128 GB request: a larger judge job should ask for more.
+The judge's idle share is the load of the 70B weights. The last judge peaked at 126.6 GiB of its 128 GB request: a larger judge job should ask for more.
 
 ## Reviews
 
-All gates passed on the first round:
+Gates A to D passed on the first round; Gate E failed round 1 on three text fixes and passed round 2:
 - Gate A (code): `reviews/gate_A_1.md`.
 - Gate B (step 1): `reviews/gate_B_1.md`.
 - Gate C (step 2): `reviews/gate_C_1.md`.
 - Gate D (step 3): `reviews/gate_D_1.md`.
-- Gate E (before publishing): `reviews/gate_E_*.md`.
+- Gate E (before publishing): `reviews/gate_E_1.md` (FAIL), `reviews/gate_E_2.md` (PASS).
 
 ## Recommendation
 
