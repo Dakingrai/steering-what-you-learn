@@ -152,3 +152,7 @@ The cheapest ways to tell judge from training would be, in order:
 2. A second seed of PPS, which would show how much of the gap is run-to-run variation.
 
 Neither was run here, because both go beyond this plan.
+
+## Author's reading
+
+On 17 December 2026 the author decided to treat this as the paper replicated: IP within the margins, and the PPS gap most likely the arm-dependent offset of the Llama judge. The threshold verdicts above stay as evaluated.
