@@ -1,0 +1,96 @@
+job 4533974 on gpu011.orc.gmu.edu at 2026-12-18 01:57:48, GPUs 0,1
+NVIDIA A100-SXM4-80GB, 81920 MiB
+NVIDIA A100-SXM4-80GB, 81920 MiB
+3 files to score
+INFO 12-18 01:58:15 [importing.py:53] Triton module has been replaced with a placeholder.
+INFO 12-18 01:58:15 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-18 01:58:41 [config.py:717] This model supports multiple tasks: {'reward', 'embed', 'generate', 'classify', 'score'}. Defaulting to 'generate'.
+INFO 12-18 01:58:41 [config.py:1770] Defaulting to use mp for distributed inference
+INFO 12-18 01:58:41 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-18 01:58:43 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='meta-llama/Llama-3.3-70B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.3-70B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=None, served_model_name=meta-llama/Llama-3.3-70B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 12-18 01:58:43 [multiproc_worker_utils.py:306] Reducing Torch parallelism from 8 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-18 01:58:43 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[0, 1], buffer_handle=(2, 10485760, 10, 'psm_23b85ded'), local_subscribe_addr='ipc:///tmp/01e1c98b-139b-4103-bf9f-a9fbfd757131', remote_subscribe_addr=None, remote_addr_ipv6=False)
+WARNING 12-18 01:58:45 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7fc1e85383a0>
+WARNING 12-18 01:58:45 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7fc1e853ae00>
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:58:45 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_48d61b83'), local_subscribe_addr='ipc:///tmp/1b65c05a-2e9f-4915-ab76-8914daac4d6d', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:58:45 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_c98a897a'), local_subscribe_addr='ipc:///tmp/a6cf8daa-a35e-4549-b4f3-89aaec80d4e1', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:58:46 [utils.py:1055] Found nccl from library libnccl.so.2
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:58:46 [utils.py:1055] Found nccl from library libnccl.so.2
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:58:46 [pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:58:46 [pynccl.py:69] vLLM is using nccl==2.21.5
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:58:46 [custom_all_reduce_utils.py:206] generating GPU P2P access cache in /tmp/vllm-cache-4533974/gpu_p2p_access_cache_for_0,1.json
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [custom_all_reduce_utils.py:244] reading GPU P2P access cache from /tmp/vllm-cache-4533974/gpu_p2p_access_cache_for_0,1.json
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:59:14 [custom_all_reduce_utils.py:244] reading GPU P2P access cache from /tmp/vllm-cache-4533974/gpu_p2p_access_cache_for_0,1.json
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [shm_broadcast.py:266] vLLM message queue communication handle: Handle(local_reader_ranks=[1], buffer_handle=(1, 4194304, 6, 'psm_1ad82d60'), local_subscribe_addr='ipc:///tmp/c784bce6-d029-450d-9c7e-d96d7e0d9416', remote_subscribe_addr=None, remote_addr_ipv6=False)
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:59:14 [parallel_state.py:1004] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 1
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [parallel_state.py:1004] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, TP rank 0
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:59:14 [cuda.py:221] Using Flash Attention backend on V1 engine.
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [cuda.py:221] Using Flash Attention backend on V1 engine.
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m WARNING 12-18 01:59:14 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m WARNING 12-18 01:59:14 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:59:14 [gpu_model_runner.py:1329] Starting to load model meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [gpu_model_runner.py:1329] Starting to load model meta-llama/Llama-3.3-70B-Instruct...
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 01:59:14 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 01:59:14 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/30 [00:00<?, ?it/s]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:   3% Completed | 1/30 [00:05<02:29,  5.15s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:   7% Completed | 2/30 [00:12<03:06,  6.66s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  10% Completed | 3/30 [00:20<03:08,  6.97s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  13% Completed | 4/30 [00:26<02:54,  6.72s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  17% Completed | 5/30 [00:32<02:41,  6.44s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  20% Completed | 6/30 [00:38<02:34,  6.44s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  23% Completed | 7/30 [00:46<02:39,  6.91s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  27% Completed | 8/30 [00:53<02:33,  6.97s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  30% Completed | 9/30 [01:01<02:31,  7.22s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  33% Completed | 10/30 [01:08<02:23,  7.18s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  37% Completed | 11/30 [01:16<02:20,  7.42s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  40% Completed | 12/30 [01:24<02:13,  7.43s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  43% Completed | 13/30 [01:30<02:01,  7.17s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  47% Completed | 14/30 [01:38<01:58,  7.38s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  50% Completed | 15/30 [01:46<01:51,  7.44s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  53% Completed | 16/30 [01:53<01:41,  7.27s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  57% Completed | 17/30 [02:02<01:43,  7.99s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  60% Completed | 18/30 [02:09<01:32,  7.74s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  63% Completed | 19/30 [02:19<01:30,  8.27s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  67% Completed | 20/30 [02:27<01:20,  8.09s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  70% Completed | 21/30 [02:35<01:13,  8.18s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  73% Completed | 22/30 [02:43<01:05,  8.22s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  77% Completed | 23/30 [02:50<00:54,  7.79s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  80% Completed | 24/30 [02:56<00:43,  7.23s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  83% Completed | 25/30 [03:03<00:35,  7.12s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  87% Completed | 26/30 [03:11<00:29,  7.29s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  90% Completed | 27/30 [03:18<00:21,  7.24s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  93% Completed | 28/30 [03:25<00:14,  7.38s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards:  97% Completed | 29/30 [03:32<00:07,  7.23s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards: 100% Completed | 30/30 [03:34<00:00,  5.54s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m Loading safetensors checkpoint shards: 100% Completed | 30/30 [03:34<00:00,  7.14s/it]
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m 
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:02:49 [loader.py:458] Loading weights took 214.37 seconds
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:02:49 [loader.py:458] Loading weights took 214.54 seconds
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:02:49 [gpu_model_runner.py:1347] Model loading took 65.7410 GiB and 214.975277 seconds
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:02:49 [gpu_model_runner.py:1347] Model loading took 65.7410 GiB and 215.112573 seconds
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:03:11 [backends.py:420] Using cache directory: /tmp/vllm-cache-4533974/torch_compile_cache/bbfe3bfead/rank_1_0 for vLLM's torch.compile
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:03:11 [backends.py:420] Using cache directory: /tmp/vllm-cache-4533974/torch_compile_cache/bbfe3bfead/rank_0_0 for vLLM's torch.compile
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:03:11 [backends.py:430] Dynamo bytecode transform time: 22.50 s
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:03:11 [backends.py:430] Dynamo bytecode transform time: 22.50 s
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:03:17 [backends.py:136] Cache the graph of shape None for later use
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:03:17 [backends.py:136] Cache the graph of shape None for later use
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:04:07 [backends.py:148] Compiling a graph for general shape takes 54.67 s
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:04:08 [backends.py:148] Compiling a graph for general shape takes 55.76 s
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:04:45 [monitor.py:33] torch.compile takes 77.17 s in total
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:04:45 [monitor.py:33] torch.compile takes 78.25 s in total
+INFO 12-18 02:04:46 [kv_cache_utils.py:634] GPU KV cache size: 23,872 tokens
+INFO 12-18 02:04:46 [kv_cache_utils.py:637] Maximum concurrency for 4,096 tokens per request: 5.83x
+INFO 12-18 02:04:46 [kv_cache_utils.py:634] GPU KV cache size: 23,872 tokens
+INFO 12-18 02:04:46 [kv_cache_utils.py:637] Maximum concurrency for 4,096 tokens per request: 5.83x
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:05:31 [custom_all_reduce.py:195] Registering 10626 cuda graph addresses
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:05:34 [custom_all_reduce.py:195] Registering 10626 cuda graph addresses
+[1;36m(VllmWorker rank=1 pid=535348)[0;0m INFO 12-18 02:05:34 [gpu_model_runner.py:1686] Graph capturing finished in 48 secs, took 1.06 GiB
+[1;36m(VllmWorker rank=0 pid=535347)[0;0m INFO 12-18 02:05:34 [gpu_model_runner.py:1686] Graph capturing finished in 48 secs, took 1.06 GiB
+INFO 12-18 02:05:34 [core.py:159] init engine (profile, create kv cache, warmup model) took 165.43 seconds
+INFO 12-18 02:05:34 [core_client.py:439] Core engine process 0 ready.
+Processed prompts:   0%|          | 0/90 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   1%|          | 1/90 [00:02<04:09,  2.80s/it, est. speed input: 258.86 toks/s, output: 0.36 toks/s]Processed prompts:  21%|██        | 19/90 [00:07<00:25,  2.75it/s, est. speed input: 1603.25 toks/s, output: 2.49 toks/s]Processed prompts:  71%|███████   | 64/90 [00:11<00:04,  6.42it/s, est. speed input: 2924.71 toks/s, output: 5.37 toks/s]Processed prompts: 100%|██████████| 90/90 [00:11<00:00,  7.55it/s, est. speed input: 4418.81 toks/s, output: 7.55 toks/s]
+Processed prompts:   0%|          | 0/90 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   1%|          | 1/90 [00:00<00:15,  5.60it/s, est. speed input: 4366.58 toks/s, output: 5.61 toks/s]Processed prompts:   2%|▏         | 2/90 [00:05<04:17,  2.92s/it, est. speed input: 306.35 toks/s, output: 0.40 toks/s] Processed prompts:  32%|███▏      | 29/90 [00:09<00:18,  3.39it/s, est. speed input: 2046.72 toks/s, output: 2.94 toks/s]Processed prompts:  73%|███████▎  | 66/90 [00:14<00:04,  5.42it/s, est. speed input: 2749.98 toks/s, output: 4.55 toks/s]Processed prompts: 100%|██████████| 90/90 [00:14<00:00,  6.20it/s, est. speed input: 3968.08 toks/s, output: 6.20 toks/s]
+none__dev.csv 0.0 95.96 unscored 0
+u_geo__dev.csv 6.62 88.37 unscored 0
+v2__dev.csv 70.99 31.85 unscored 0

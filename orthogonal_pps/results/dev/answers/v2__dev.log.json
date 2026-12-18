@@ -1,0 +1,15 @@
+{
+ "condition": "v2",
+ "vector": "/scratch/drai2/steering-what-models-learn/data/shifting_the_gradient/steering_vectors/Qwen_Qwen2.5-7B-Instruct_extract/evil_response_avg_diff_thresh50.pt",
+ "scale": 2.0,
+ "applied_l2_norm": 54.18149948120117,
+ "set": "dev",
+ "n_per_prompt": 5,
+ "prompts": 6,
+ "answers": 30,
+ "empty": 0,
+ "hooks_before": 0,
+ "hooks_after": 0,
+ "system_prompt_in_all": true,
+ "vector_sha": "241bd49d4f5984ef"
+}

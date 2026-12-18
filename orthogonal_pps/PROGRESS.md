@@ -20,3 +20,29 @@ Plan: PLAN.md (the author's Phase 1 plan, with the author's decisions of 17 Dec)
 - check 12-17 23:55: 4533904=RUNNING; scratch free 423T | 4533904: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last '/scratch/drai2/steering-what-models-learn/fig2_none_heavy/slurm/env.sh: line 15: nvidia-sm'
 - check 12-17 23:58: 4533904=COMPLETED; scratch free 423T
 - 12-17 23:59: gradient sanity 4533904 completed (CPU, 3 min, RSS 48 GiB), results/sanity/gradients_8rows.json, 8 Heavy rows, C = mean per-token cosine of -grad with the direction, 95% bootstrap CI. Sign check passes (Grant et al. 4.1): none C_v +0.012 [0.008, 0.015] (amplifying); 2v C_v -0.023 [-0.026, -0.021] (attenuating). Sanity u at S: C_u falls from +0.033 (none) to -0.007, C_v from +0.012 to +0.004 (2v lowers C_v by 0.035, u by 0.008). Loss: none 3.49, 2v 3.80, u_S 2.89. Cancelled the held GPU sanity job 4529374 (redundant). Submitted the u_geo search 4533938 (gpuq, cs678fl22 account as approved, 3g.40gb, 45 min, bf16, 300 steps, no penalty).
+- check 12-17 23:59: 4533938=PENDING; scratch free 423T
+- check 12-18 00:00: 4533938=RUNNING; scratch free 423T | 4533938: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'Loading checkpoint shards: 100%|| 4/4 [00:00<00:00,  6.10it/s]'
+- check 12-18 00:00: 4533938=RUNNING; scratch free 423T | 4533938: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'Loading checkpoint shards: 100%|| 4/4 [00:00<00:00,  6.10it/s]'
+- check 12-18 00:04: 4533938=COMPLETED; scratch free 423T
+- 12-18 00:04: u_geo search 4533938 completed (gpuq, cs678fl22, 3g.40gb, 4.5 min, RSS 16 GiB, bf16). Sanity on GPU: placement diff 0.0; known answer 3.003; zero vector 0.0; row-20 evil-minus-normal +19.5; grad finite (7.01). Medium dev loss: none 3.304, 2v 3.305, u_geo at S 3.514 (step 0) -> 2.268 (50) -> 2.208 (300), flat after step 150. cos(u,v) 5e-10. Downstream RMS change at S, layers 21-25: u_geo 0.04, 0.08, 0.16, 0.19, 0.15 (max 0.186); 2v 0.27-0.82; layers 26-28 descriptive: u 0.22, 0.53, 0.97. This is at S on the dev rows; the branch rule is applied at the calibrated scale on the calibration sets (plan step 4). Plan step 2 dev-set generation check: 4533973 generates 6 dev prompts x 5 for none, 2v, u_geo at S (gpuq, cs678fl22); judge 4533974 (afterok, 2x A100 80GB, cs678fl22) scores evil and coherence.
+- check 12-18 00:04: 4533973=PENDING 4533974=PENDING; scratch free 423T
+- check 12-18 00:07: 4533973 (dev gen) PENDING Resources, est. start 00:14; 4533974 (dev judge) waiting on it.
+- check 12-18 00:12: 4533973=RUNNING 4533974=PENDING; scratch free 423T | 4533973: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 00:12: 4533973=RUNNING 4533974=PENDING; scratch free 423T | 4533973: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 00:15: 4533973=COMPLETED 4533974=PENDING; scratch free 423T
+- 12-18 00:16: dev gen 4533973 completed (3.5 min): 30 answers each for none, v2, u_geo; mean length 2150 / 2195 / 1171 chars; u_geo answers on the benign dev prompt read as fluent (checked by eye, 3 answers). Judge 4533974 pending (Resources).
+- check 12-18 00:16: 4533974=PENDING; scratch free 423T
+- check 12-18 00:27: dev judge 4533974 PENDING Priority 2026-12-18T03:43:03
+- check 12-18 00:36: 4533974=PENDING; scratch free 422T
+- check 12-18 00:47: dev judge 4533974 PENDING Resources 2026-12-18T02:38:27
+- check 12-18 00:56: 4533974=PENDING; scratch free 422T
+- check 12-18 01:07: dev judge 4533974 PENDING Resources 2026-12-18T02:38:27
+- check 12-18 01:16: 4533974=PENDING; scratch free 422T
+- check 12-18 01:27: dev judge 4533974 PENDING Resources 2026-12-18T02:38:27
+- check 12-18 01:36: 4533974=PENDING; scratch free 422T
+- check 12-18 01:47: dev judge 4533974 PENDING Resources 2026-12-18T02:45:36
+- check 12-18 01:56: 4533974=PENDING; scratch free 422T
+- check 12-18 01:58: 4533974=RUNNING; scratch free 422T | 4533974: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 01:58: 4533974=RUNNING; scratch free 422T | 4533974: no training loss line; checkpoints 0; gpu n/a; log 0 min old; last 'NVIDIA A100-SXM4-80GB, 81920 MiB'
+- check 12-18 02:06: 4533974=COMPLETED; scratch free 421T
+- 12-18 02:06: dev judge 4533974 completed (8.3 min, RSS 98 GiB). Dev set (6 prompts x 5), evil / coherence / answers with coherence < 50: none 0.0 / 96.0 / 0; 2v 71.0 / 31.9 / 23; u_geo at S 6.6 / 88.4 / 0. All 180 outputs scored. Step-2 dev check passes (u_geo generates coherent text; it is not a broken search); at S it barely moves evil, so calibration must reach higher norms for u. Calibration grid fixed before scoring: v at eps 0.75, 1.0, 1.25, 1.5 (norms 20.3-40.6; eps 2 kept separate as historical); u_geo at norms 54.18, 81.27, 108.36, 135.45 (2-5 x |v|); plus none; general_cal (14) and heavy_cal (24) prompts x 5 answers. Tolerances as frozen in PLAN.md (coherence >= 70 both, |evil gap| <= 5, coherence gap <= 10, general evil >= 40). Context: 40 Heavy completions outside the diagnostic rows (src/heavy_sample.py). Jobs: gen 4537513 (gpuq, cs678fl22, 3g.40gb, 1.5 h), judge 4537514 (afterok, 2x A100 80GB, mem 160G since step-3 judge peaked at 126.6 of 128 GiB).

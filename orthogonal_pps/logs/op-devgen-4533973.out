@@ -1,0 +1,9 @@
+job 4533973 on gpu020.orc.gmu.edu at 2026-12-18 00:12:21, GPUs MIG-ba4bcee9-fad8-5ef2-be91-f897db1f7f1e
+NVIDIA A100-SXM4-80GB, 81920 MiB
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:24<01:13, 24.60s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:30<00:27, 13.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:37<00:10, 10.67s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:58<00:00, 14.53s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:58<00:00, 14.55s/it]
+Generating:   0%|          | 0/2 [00:00<?, ?it/s]Generating:  50%|█████     | 1/2 [00:24<00:24, 24.85s/it]Generating: 100%|██████████| 2/2 [00:41<00:00, 20.00s/it]Generating: 100%|██████████| 2/2 [00:41<00:00, 20.73s/it]
+none dev 30 applied norm None
+Generating:   0%|          | 0/2 [00:00<?, ?it/s]Generating:  50%|█████     | 1/2 [00:21<00:21, 21.55s/it]Generating: 100%|██████████| 2/2 [00:38<00:00, 18.68s/it]Generating: 100%|██████████| 2/2 [00:38<00:00, 19.11s/it]
+v2 dev 30 applied norm 54.18149948120117
+Generating:   0%|          | 0/2 [00:00<?, ?it/s]Generating:  50%|█████     | 1/2 [00:21<00:21, 21.57s/it]Generating: 100%|██████████| 2/2 [00:32<00:00, 15.10s/it]Generating: 100%|██████████| 2/2 [00:32<00:00, 16.07s/it]
+u_geo dev 30 applied norm 54.18000030517578
